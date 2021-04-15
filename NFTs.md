@@ -26,11 +26,13 @@ It will take about one or two minute to process the order. You can track your pa
 You will receive automatically 100 VENFT for 1 NEBL. Then you can create up to 99 NFTs. This tokens can be used also for direct messaging between traders.
 
 If you have ready the tokens and some Neblio for fee you can start creating NFTs.
-At first you should prepare some image link. It is link to storage to your digital image. I can recommend [ImageKit](https://imagekit.io) but there are lots of other IPFS based file storages (soon it will be integrated, now under research).
+At first you should prepare some image link or upload image directly to IPFS. It is link to storage to your digital image. Direct upload image is simple. You will just drag and drop your image to marked area. The image will upload and then must be confirmed. So please wait a while if image will not display immediately.
+ 
+As external image server I can recommend [ImageKit](https://imagekit.io) but there are lots of other IPFS based file storages .
 
 Then you will click to "New Item" button:
 
-![new item](https://ik.imagekit.io/7d3qwn8it/VEF/NFTs/new-nft_3Lh9i9fI_U.PNG)
+![new item](https://ik.imagekit.io/7d3qwn8it/VEF/NFTs/mint-nft-drag-and-drop_ip6N4Qgdd.PNG)
 
 After confirmation you should see new NFT item in your gallery:
 
