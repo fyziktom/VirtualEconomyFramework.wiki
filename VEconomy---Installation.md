@@ -4,7 +4,7 @@ Installation of VEconomy application is simple and you can do it on most common 
 
 * If you do not have installed ASP.NET Core 5.0 runtime and .NET Core 5.0 runtime libraries you have to install it before you run VEFramework.
 * Go to the https://dotnet.microsoft.com/download/dotnet/5.0 and download latest release and follow common installation instruction for your platform.
-* Download actual release of VEconomy [in download section](https://technicinsider-my.sharepoint.com/:f:/p/tomas_svoboda/EgLTmYjsqDRHvQyGvkKkO6EBl44-fFopmkSZUQH_gF__Xg?e=HKcLCg)
+* Download actual release of VEconomy [in download section](https://technicinsider-my.sharepoint.com/:f:/p/tomas_svoboda/EgLTmYjsqDRHvQyGvkKkO6EBl44-fFopmkSZUQH_gF__Xg?e=HKcLCg) - YOU MUST DOWNLOAD WHOLE "VEconomy-x.x.x.zip" folder!
 * unzip the folder and copy folder to location where you want to store it. 
 * if you want to access application in your local network open appseting.json and in the MQTT section fill your PC local IP address (for example "192.168.0.10" instead of default "127.0.0.1")
 * Run "VEconomy.exe"
