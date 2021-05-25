@@ -4,11 +4,12 @@ All this examples you can find in the project [TestVEDriversLite](https://github
 
 If you will need any other examples please let me know. I recommend to check [VENFT App Blazor project](https://github.com/fyziktom/VirtualEconomyFramework/tree/main/VirtualEconomyFramework/VENFTApp-Blazor), which uses VEDriversLite.
 
+Most of the tests are available for Doge Coin too. [Please explore it in code here](https://github.com/fyziktom/VirtualEconomyFramework/blob/b1a5dae321c60bcf501822468c552069234fee73/VirtualEconomyFramework/TestVEDriversLite/VEDriversLiteTests.cs#L554).
 
 # Installation into Your Project
 
 There are two ways how to add VEDriversLite to your project. 
-- First is simple via installation of [Nuget Package](https://www.nuget.org/packages/VEDrivers.VEDriversLite/0.1.1). Please visit [this guidelines](https://docs.microsoft.com/en-us/nuget/quickstart/install-and-use-a-package-in-visual-studio) if you do not know how to install Nuget package in your project.
+- First is simple via installation of [Nuget Package](https://www.nuget.org/packages/VEFramework.VEDriversLite/). Please visit [this guidelines](https://docs.microsoft.com/en-us/nuget/quickstart/install-and-use-a-package-in-visual-studio) if you do not know how to install Nuget package in your project.
 - Second way is add Project Reference from clone of the repository. This is helpful when you need to debug inside of VEDriversLite library. In this case clone the repository, then in your solution "Add" -> "Existing Project" -> find VEDriversLite csproj and add it. In the project in your solution where you want to use it please right-click to "Dependencies" -> "Add Project Reference" and add VEDriversLite project.
 
 # Creating and Initialization of NeblioAccount Instance
