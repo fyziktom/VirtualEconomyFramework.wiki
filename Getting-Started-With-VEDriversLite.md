@@ -30,7 +30,7 @@ await account.CreateNewAccount(password, true);
 
 [Test Function](https://github.com/fyziktom/VirtualEconomyFramework/blob/69a742899b16f2aa099a456ed03858f012bc56e2/VirtualEconomyFramework/TestVEDriversLite/VEDriversLiteTests.cs#L32).
 
-Password is some your password which will encrypt the new address Private Key with use of AES encryption. If you set second parameter "true" function will save the address and key to the file in the exe root directory ("key.txt" filename). If you want to obtain the address and key you can call this:
+Password is some your password which will encrypt the new address Private Key with use of AES encryption. If you set second parameter "true" function will save the address and key to the file in the exe root directory ("key.txt" filename, you can change this filename as third optional parameter of the function [Example here](https://github.com/fyziktom/VirtualEconomyFramework/blob/58f2eae80f8d7808ea8210aaa7b19744bdb960e4/VirtualEconomyFramework/TestVEDriversLite/VEDriversLiteTests.cs#L70)). If you want to obtain the address and key you can call this:
 
 ```csharp
 var address = account.Address;
@@ -52,9 +52,22 @@ await account.LoadAccount(password, encryptedKey, address); //for load from exte
 
 [Test Function](https://github.com/fyziktom/VirtualEconomyFramework/blob/69a742899b16f2aa099a456ed03858f012bc56e2/VirtualEconomyFramework/TestVEDriversLite/VEDriversLiteTests.cs#L77).
 
+## Load Existing Address from VENFT Backup file
+
+You can load existing environment from VENFT App into the VEDriversLite. This is very helpful, because you can very easily copy whole environment and use same in client and server.
+
+```csharp
+await account.LoadAccountFromVENFTBackupAsync(password, filename);
+```
+
+Filename must contain path to .json file with the backup downloaded from the VENFT App. It uses [BackupDataDto](https://github.com/fyziktom/VirtualEconomyFramework/blob/58f2eae80f8d7808ea8210aaa7b19744bdb960e4/VirtualEconomyFramework/VEDriversLite/Dto/BackupDataDto.cs) class as Dto.
+
+[Test Function](https://github.com/fyziktom/VirtualEconomyFramework/blob/58f2eae80f8d7808ea8210aaa7b19744bdb960e4/VirtualEconomyFramework/TestVEDriversLite/VEDriversLiteTests.cs#L180).
+
+
 ## Auto Refresh of Address Data
 
-When you have loaded account you can run auto-refreshing of the account data.
+When you have loaded account you can run auto-refreshing of the account data manually. In most of the load account functions the call is included.
 
 ```csharp 
 await account.StartRefreshingData(); // run with default 3s interval
@@ -111,8 +124,23 @@ var res = await account.SendNeblioPayment(receiver, amount);
 
 [Test Function](https://github.com/fyziktom/VirtualEconomyFramework/blob/69a742899b16f2aa099a456ed03858f012bc56e2/VirtualEconomyFramework/TestVEDriversLite/VEDriversLiteTests.cs#L130).
 
+
 Receiver is some Neblio address. Amount is in Neblio (not Neblio Sathoshi!). 
 After successful send you will obtain new TxId as the result.
+
+## Add Message to the payment
+
+You can attach custom message to each Neblio and Doge transaction. In case of the Neblio you are limited to 1kb/standard fee and + 0.0001NEBL/1kb for additional kB up to 4kB per transaction. In case of Doge you are limited up to 83 bytes per one transaction.
+
+If you want to add the message just call this format of the function:
+
+
+```csharp
+var res = await account.SendNeblioPayment(receiver, amount, "Payment for the Order12345");
+```
+
+[Test Function](https://github.com/fyziktom/VirtualEconomyFramework/blob/58f2eae80f8d7808ea8210aaa7b19744bdb960e4/VirtualEconomyFramework/TestVEDriversLite/VEDriversLiteTests.cs#L276)
+
 
 # Sending of the Token Transaction
 
@@ -127,6 +155,55 @@ var res = await account.SendNeblioTokenPayment(NFTHelpers.TokenId, metadata, rec
 [Test Function](https://github.com/fyziktom/VirtualEconomyFramework/blob/69a742899b16f2aa099a456ed03858f012bc56e2/VirtualEconomyFramework/TestVEDriversLite/VEDriversLiteTests.cs#L148).
 
 TokenId is constant with Id of [VENFT](https://explorer.nebl.io/token/La58e9EeXUMx41uyfqk6kgVWAQq9yBs44nuQW8) tokens, but you can use any other tokens. After successful send you will obtain new TxId as the result.
+
+
+# Sending splitting transaction
+
+You can send transaction which will split neblio or the tokens. The outputs are lots of same amount. These outputs can be send back to your address, all to another address or each to different address.
+
+If you want to send them to your own address you do not need to provide any receiver and function will fill your address as receiver automatically.
+This is very helpful function when you need to speed up processing of some action with the address. You will have more available Utxos for the fees or for the token transactions.
+
+```csharp
+var amount = 0.05;
+var count = 3;
+var res = await account.SplitNeblioCoin(new List<string>(), count, amount);
+```
+
+If you want to send them all to one address provide just this one address no matter how many count of lots you want to create.
+
+```csharp
+var amount = 0.05;
+var count = 3;
+var receivers = new List<string>() { receiver };
+var res = await account.SplitNeblioCoin(receivers, count, amount);
+```
+
+If you want to send each to different address you must specify exact number of the addresses as requested number of the outputs.
+
+```csharp
+var amount = 0.05;
+var count = 3;
+var receivers = new List<string>();
+receivers.Add("MyFirstReceiverNeblioAddress");
+receivers.Add("MySecondReceiverNeblioAddress");
+receivers.Add("MyThirdReceiverNeblioAddress");
+var res = await account.SplitNeblioCoin(receivers, count, amount);
+```
+
+For the token splitting transactions works the same rules. You just need to provide TokenId and you can optionally add the metadata to this transaction.
+
+```csharp
+var amount = 0.05;
+var count = 3;
+var tokenid = "yourtokenId";
+var receivers = new List<string>() { receiver };
+var metadata = new Dictionary<string,string>();
+metadata.Add("Data","This is splitting transaction.");
+var res = await account.SplitTokens(tokenid, receivers, metadata, count, amount);
+```
+
+[Test Function](https://github.com/fyziktom/VirtualEconomyFramework/blob/58f2eae80f8d7808ea8210aaa7b19744bdb960e4/VirtualEconomyFramework/TestVEDriversLite/VEDriversLiteTests.cs#L296).
 
 # Get Transaction Details
 
