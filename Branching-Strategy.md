@@ -36,11 +36,11 @@ Develop – Reflects the Latest state of Development
 
 ![](https://github.com/mohanpaladugu/SampleProject/blob/main/Images/Feature_Branch.PNG)
 
-     • Feature Branches will create from Develop branches.
+ • Feature Branches will create from Develop branches.
 
-     • Developer works on feature and commits once development completes.
+ • Developer works on feature and commits once development completes.
 
-     • Creates Pull Request (PR) and merges the code after review and approval.
+ • Creates Pull Request (PR) and merges the code after review and approval.
 
 
 
