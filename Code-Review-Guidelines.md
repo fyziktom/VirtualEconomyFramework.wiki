@@ -4,6 +4,7 @@
 * Make sure that there are no project Warnings/Errors.
 * Perform Code Analysis on the project (with all Microsoft Rules enabled).
 * <B>Code cleanup:</B> Remove all unused code.
+      <br><B>Refer:</B>  http://msdn.microsoft.com/en-us/magazine/ee335722.aspx.</br>
 * Perform 'null' checks wherever applicable to avoid the Null Reference Exception at runtime.
 * Use noun or noun phrases to name a classes
 * Follow the define Naming Conventions (as recommended by Microsoft). 
