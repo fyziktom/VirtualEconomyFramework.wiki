@@ -79,7 +79,7 @@ public class ProtocolNFT
 * <B>Code Consistency:</B> Maintain consistency for all data types across the application. For Example, if an Int32 type is coded as int and String type is coded as string, then they should be coded in that same fashion across the application. But not like sometimes int and sometimes as Int32.
 * <B>Code Readability:</B> Should be maintained so that other developers understand your code easily
 * Proper implementation of Exception Handling (try/catch and finally blocks) and logging of exceptions.
-   <br><B>Refer:</B> https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/capitalization-conventions?redirectedfrom=MSDN
+   <br><B>Refer:</B> https://docs.microsoft.com/en-us/previous-versions/dotnet/netframework-4.0/ms229005(v=vs.100)?redirectedfrom=MSDN
 * Make sure that methods have less number of lines of code. Not more than 30 to 40 lines.
 * Write comments on top of all methods to describe their usage and expect input types and return type information.
     ```csharp
