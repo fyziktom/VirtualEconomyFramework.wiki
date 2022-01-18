@@ -7,12 +7,21 @@
       <br><B>Refer:</B>  http://msdn.microsoft.com/en-us/magazine/ee335722.aspx.</br>
 * Perform 'null' checks wherever applicable to avoid the Null Reference Exception at runtime.
 * Use noun or noun phrases to name a classes
+
 * Follow the define Naming Conventions (as recommended by Microsoft). 
                    <br> For variables/parameters, follow Camel casing </br>
                    <br> For method names and class names, follow Pascal casing </br>
 * <B>Type Names</B> use predefined data type names instead of system data type names like Int32 etc.
 * Avoid the use of underscore while naming identifiers.
 * Always prefix an interface with letter I.
+ ```csharp
+   public interface INFT
+    {
+        string TypeText { get; set; }
+        NFTTypes Type { get; set; }
+        string Name { get; set; }
+    } 
+```
 * Always declare the properties as private so as to achieve Encapsulation and ensure data hiding. 
 * Constants should always be declared in UPPER_CASE.
 * <B>Code Reusability:</B> Extract a method if the same piece of code is being used more than once or you expect it to be used in future. Make some generic methods for repetitive task and put them in a related class so that other developers start using them once you inform them. Develop common functionality so that they can be reused across the project.
