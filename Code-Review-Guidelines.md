@@ -11,6 +11,17 @@ Code review  allows developers to see a comparison between the original code and
 * Rejected – where reviewer denies merging and requires changes to the proposed code.
 * Comment – where a reviewer adds remarks but doesn’t make the decision about merging. It can be useful when PR is work-in-progress .
 
+## What Do Code Reviewers Look For?
+Code reviews should look at:
+
+* <B>Design:</B> Is the code well-designed and appropriate?
+* <B>Functionality:</B> Does the code behave as the developer likely intended?
+* <B>Complexity:</B> Could the code be made simpler? Would another developer be able to easily understand and use this code when they come across it in the future?
+* <B>Tests:</B> Does the code have correct and well-designed automated tests?
+* <B>Naming:</B> Did the developer choose clear names for variables, classes, methods, etc.?
+* <B>Comments:</B> Are the comments clear and useful?
+* <B>Style:</B> Does the code follow our style guides?
+* <B>Documentation:</B> Did the developer also update relevant documentation?
 
 ## The Goal of Code Review
 
@@ -26,7 +37,7 @@ Code review  allows developers to see a comparison between the original code and
 * <B>Code cleanup:</B> Remove all unused code.
       <br><B>Refer:</B>  http://msdn.microsoft.com/en-us/magazine/ee335722.aspx.</br>
 * Perform 'null' checks wherever applicable to avoid the Null Reference Exception at runtime.
-* Use noun or noun phrases to name a classes
+* Use related names or phrases to name a class so that developers can understand what the class consists of.
 ```csharp 
  public class IoTMessageNFT
    {
@@ -64,12 +75,27 @@ public class ProtocolNFT
 * Always declare the properties as private so as to achieve Encapsulation and ensure data hiding. 
 * Constants should always be declared in UPPER_CASE.
 * <B>Code Reusability:</B> Extract a method if the same piece of code is being used more than once or you expect it to be used in future. Make some generic methods for repetitive task and put them in a related class so that other developers start using them once you inform them. Develop common functionality so that they can be reused across the project.
+   <br><B>Refer:</B> https://docs.microsoft.com/en-us/previous-versions/office/developer/office2000/aa140806(v=office.10)?redirectedfrom=MSDN
 * <B>Code Consistency:</B> Maintain consistency for all data types across the application. For Example, if an Int32 type is coded as int and String type is coded as string, then they should be coded in that same fashion across the application. But not like sometimes int and sometimes as Int32.
 * <B>Code Readability:</B> Should be maintained so that other developers understand your code easily
 * Proper implementation of Exception Handling (try/catch and finally blocks) and logging of exceptions.
    <br><B>Refer:</B> https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/capitalization-conventions?redirectedfrom=MSDN
 * Make sure that methods have less number of lines of code. Not more than 30 to 40 lines.
 * Write comments on top of all methods to describe their usage and expect input types and return type information.
+    ```csharp
+   /// <summary>
+        /// Create short version of address, 3 chars on start...3 chars on end
+        /// </summary>
+        /// <param name="address"></param>
+        /// <returns></returns>
+        public static string ShortenAddress(string address)
+        {
+            if (string.IsNullOrEmpty(address))
+                return string.Empty;
+            var shortaddress = address.Substring(0, 3) + "..." + address.Substring(address.Length - 3);
+            return shortaddress;
+        }
+   ```
 * Timely check-in/check-out of files/pages at source control.
 * <B>Unit Testing:</B> Write test cases and perform unit testing to make sure that basic level of testing is done before it goes to QA testing
      <br><B>Refer:</B> https://docs.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-2015/test/unit-test-basics?view=vs-2015&redirectedfrom=MSDN
