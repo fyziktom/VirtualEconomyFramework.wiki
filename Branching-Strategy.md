@@ -26,7 +26,7 @@ Develop – Reflects the Latest state of Development
 **Branching Strategy Overview**
 
 
-![](https://github.com/mohanpaladugu/SampleProject/blob/main/Images/branching%20Strategy%20overview.PNG)
+![](https://ipfs.infura.io/ipfs/QmNX7eR9ZcpMiyoHnbsky6VXt363UcpFPvaGyYuZNghmFH)
 
 
 
@@ -34,7 +34,7 @@ Develop – Reflects the Latest state of Development
 
 **Branches - Feature**
 
-![](https://github.com/mohanpaladugu/SampleProject/blob/main/Images/Feature_Branch.PNG)
+![](https://ipfs.infura.io/ipfs/QmSYYnadov2GzfRRfduhk3Znj1TifGBpDrkyDoypAHL5b5)
 
  • Feature Branches will create from Develop branches.
 
@@ -48,7 +48,7 @@ Develop – Reflects the Latest state of Development
 
 **Branches - Release**
 
-![](https://github.com/mohanpaladugu/SampleProject/blob/main/Images/Release_Branch.PNG)
+![](https://ipfs.infura.io/ipfs/QmNmxXVgvsjcNLgkQkWLEuuyj3Mz7cXZGF6Tmx1jcXDzXK)
 
 • Changes will be moved to Release branch once the development is completed and has enough features for the release.
 
@@ -58,7 +58,7 @@ Develop – Reflects the Latest state of Development
 
 **Branching Strategy**
 
-![](https://github.com/mohanpaladugu/SampleProject/blob/main/Images/Merge.PNG)
+![](https://ipfs.infura.io/ipfs/Qmdtj1BXgzTzuiA436wCkLj7Ay8ZE6jAZznLFju3fEampB)
 
 • Merge the released code with Develop branch
 
@@ -68,7 +68,7 @@ Develop – Reflects the Latest state of Development
 
 **Branches – Hot-Fix**
 
-![](https://github.com/mohanpaladugu/SampleProject/blob/main/Images/HotFix_Branch.PNG)
+![](https://ipfs.infura.io/ipfs/QmeacjSduL3VPVjfNrQzDqiuW5VqzF3nawVUNhCquPz6qw)
 
 • Hot-Fix Branch is created for any critical issues in Production.
 
@@ -77,7 +77,7 @@ Develop – Reflects the Latest state of Development
 
 **Branches Overview**
 
-![](https://github.com/mohanpaladugu/SampleProject/blob/main/Images/Branch_Overview.PNG)
+![](https://ipfs.infura.io/ipfs/QmdjMgNadn2eihKhfw5QsqygC8soqRwLigMW9qy7kUAuzL)
 
 
 
