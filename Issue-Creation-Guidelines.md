@@ -41,7 +41,7 @@ Issue resolution status reflects the current state of the given issue. Below are
 * <B>Closed:</B> The Issue has been verified as resolved and closed by the tester.
 
 
-## Issue guidelines on:
+## Issue guidelines:
 
 * Don't raise two issues in one issue ticket. Open separate ticket for each issue.
 * Don’t work on multiple issues in the same branch. If a feature is dropped, it will be difficult to revert changes.
