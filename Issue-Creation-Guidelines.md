@@ -35,11 +35,12 @@ Issue resolution status reflects the current state of the given issue. Below are
 
 * <B> New:</B> The Issue has been created and needs to be assigned.
 * <B> Assigned:</B> The Issue has been assigned to be fixed by a developer.
+* <B> InProgress</B>​ the issue is being worked on(work-in-progress)
 * <B> Reopen:</B> The Issue has been marked resolved by a developer but hasn’t been completely corrected.
-* <B> Retest:</B> The Issue has been raised without properly testing what is developed.
+* <B> test:</B> The Issue has been fixed and is being tested.
 * <B>Fixed:</B>The Issue has been resolved and marked Fixed by the developer.
 * <B>Closed:</B> The Issue has been verified as resolved and closed by the tester.
-
+![](https://ipfs.infura.io/ipfs/QmTbZaVMotBVovqy4xzSgc8U2CYyaDcwyjkL6JYvj6wiui)
 
 ## Issue guidelines:
 
