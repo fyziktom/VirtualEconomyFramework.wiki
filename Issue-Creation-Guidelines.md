@@ -48,9 +48,12 @@ A user story is a behavior or feature that a solution needs to implement in orde
 
 The proposed formats for <B>user story titles</B> are:
 ```
-* As <a> <persona/type of user>, I want <something> so that <some reason> (e.g. As Sam Spends a lot, I want to one-click purchase so that I can get my goods as quickly as possible)
-* As a <persona/type of user>, I want <something> (e.g. As a User, I want to create a task)
-* <persona/type of user> <performs action on> <thing> (e.g. User visits home page OR User creates a task)
+* As <a> <persona/type of user>, I want <something> so that <some reason> 
+   (e.g. As Sam Spends a lot, I want to one-click purchase so that I can get my goods as quickly as possible)
+* As a <persona/type of user>, I want <something> 
+   (e.g. As a User, I want to create a task)
+* <persona/type of user> <performs action on> <thing> 
+   (e.g. User visits home page OR User creates a task)
 ```
 
 <B>Bug Titles</B>
@@ -58,13 +61,15 @@ A bug is a problem that impairs a product or service’s functionality.
 
 The proposed formats for bug titles are:
 ```
-* <person/type of user> can’t <perform action/get result they should be able to> (e.g. New User can’t view home screen).
+* <person/type of user> can’t <perform action/get result they should be able to> 
+(e.g. New User can’t view home screen).
 *  When <performing some action/event occurs>, the <name of the feature name> doesn’t work
 * <system feature> doesn’t work
 *  <system feature> should <expected behavior> but doesn’t
 *  <system feature> <is not/does not> <expected behavior>
 *  <persona/user type> <gets result> but should <get different result>
-*  <quick name>. <one of the formats above> (e.g. “Broken button. New User can’t click the Next button on Step 2 of the Wizard”).
+*  <quick name>. <one of the formats above> 
+(e.g. “Broken button. New User can’t click the Next button on Step 2 of the Wizard”).
 ```
 
  <B>New Feature Titles</B>
@@ -87,6 +92,19 @@ The proposed title formats for improvements are:
 * Update <feature> <with/to> <update>
 * Rename <feature/text> to <new name>
 ```
+
+Create an issue by clicking on New issue button
+![](https://ipfs.infura.io/ipfs/Qmduc9H5dwK8VetxDGLjwt8ANmG4hhjKXvtfiKt3DDyWNG)
+ 
+Follow standard naming convention and clearly describe the issue in write section while creating the issue
+![](https://ipfs.infura.io/ipfs/QmNjYL8YpwYjZsp8hkXqy1NYG5EnvpxgTLpkSgPZ9StqGw)
+ 
+Label the issue as bug.
+![](https://ipfs.infura.io/ipfs/QmWSN7wKbYJMgbdrqUDqQHq1Y2M9s4KUNbWuyENTszzYXE)
+
+After fixing the bug if application working as expected. Then we will close the issue with proper comments.
+![](https://ipfs.infura.io/ipfs/QmTTa6R8MHz71nc9niUA3hQksHvoWSJmyewFqMS7TDibjw)
+![](https://ipfs.infura.io/ipfs/QmZDAQafjuGjcSK6RJcfgVRxHWigD8Di9vagWweZdekABK)
 ## Issue guidelines:
 
 * Don't raise two issues in one issue ticket. Open separate ticket for each issue.
