@@ -51,7 +51,8 @@ Issue resolution status reflects the current state of the given issue. Below are
 * use Zen HUB for communicating defects with team members.
 * Fix an appropriate basis for categorizing Issues based on specifics such as priority, severity and so on
 * Assigning responsibility to team members for fixing the Issues.
-* Create the screen shot of the issue and upload in to issue tracking tool (Zen Hub).
+* Create a screen shot highlighting the section where the issue can be see and upload in to issue tracking tool (Zen Hub)
+
 
 
 
