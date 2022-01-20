@@ -43,21 +43,16 @@ Issue resolution status reflects the current state of the given issue. Below are
 ![](https://ipfs.infura.io/ipfs/QmTbZaVMotBVovqy4xzSgc8U2CYyaDcwyjkL6JYvj6wiui)
 
 ## The industry standard naming convention
-User Story Titles
-A user story is a behavior or feature that a solution needs to implement in order to fulfil the needs of a user.
 
 The proposed formats for <B>user story titles</B> are:
 ```
-* As <a> <persona/type of user>, I want <something> so that <some reason> 
+* As <a> <person/type of user>, I want <something> so that <some reason> 
    (e.g. As Sam Spends a lot, I want to one-click purchase so that I can get my goods as quickly as possible)
-* As a <persona/type of user>, I want <something> 
+* As a <person/type of user>, I want <something> 
    (e.g. As a User, I want to create a task)
-* <persona/type of user> <performs action on> <thing> 
+* <person/type of user> <performs action on> <thing> 
    (e.g. User visits home page OR User creates a task)
 ```
-
-<B>Bug Titles</B>
-A bug is a problem that impairs a product or service’s functionality.
 
 The proposed formats for bug titles are:
 ```
@@ -72,17 +67,12 @@ The proposed formats for bug titles are:
 (e.g. “Broken button. New User can’t click the Next button on Step 2 of the Wizard”).
 ```
 
- <B>New Feature Titles</B>
-This type of task is mostly used with services or components that are somewhat removed from the end user, such as API endpoints.
-
 The proposed title formats for new features are:
 ```
 Implement <endpoint> (e.g. Implement POST /api/v1/users)
 Create endpoint <endpoint> (e.g. Create endpoint POST /api/v1/users)
 ```
 
-<B>Improvement Titles</B>
-Improvement tasks are usually minor changes to functionality.
 
 The proposed title formats for improvements are:
 ```
@@ -94,17 +84,21 @@ The proposed title formats for improvements are:
 ```
 
 Create an issue by clicking on New issue button
-![](https://ipfs.infura.io/ipfs/Qmduc9H5dwK8VetxDGLjwt8ANmG4hhjKXvtfiKt3DDyWNG)
+![](https://ipfs.infura.io/ipfs/QmVSFKKRyQ6NT53xTsT4765ykbsw6dPY7qHX1bLp7rMsTU)
  
 Follow standard naming convention and clearly describe the issue in write section while creating the issue
-![](https://ipfs.infura.io/ipfs/QmNjYL8YpwYjZsp8hkXqy1NYG5EnvpxgTLpkSgPZ9StqGw)
- 
+![](https://ipfs.infura.io/ipfs/QmVqnQBJfm5LtiitEAYUCpomki9RMg7i63EFosE59PZj25)</br>
+
 Label the issue as bug.
-![](https://ipfs.infura.io/ipfs/QmWSN7wKbYJMgbdrqUDqQHq1Y2M9s4KUNbWuyENTszzYXE)
+
+![](https://ipfs.infura.io/ipfs/QmbawiD9EJ8XZfv2VPjcdMAv5W3PM86vf1kQagHVvDA2CR)
+
 
 After fixing the bug if application working as expected. Then we will close the issue with proper comments.
-![](https://ipfs.infura.io/ipfs/QmTTa6R8MHz71nc9niUA3hQksHvoWSJmyewFqMS7TDibjw)
-![](https://ipfs.infura.io/ipfs/QmZDAQafjuGjcSK6RJcfgVRxHWigD8Di9vagWweZdekABK)
+![](https://ipfs.infura.io/ipfs/QmaUpdKbRRCrYGiH8PT15HEtsHT7ttqVgJZj2ZptEUHCXC)
+
+![](https://ipfs.infura.io/ipfs/QmTCf7g2BvuJfxGupiZKGDZiNknh1wj23renkcGm6uVvVQ)
+
 ## Issue guidelines:
 
 * Don't raise two issues in one issue ticket. Open separate ticket for each issue.
