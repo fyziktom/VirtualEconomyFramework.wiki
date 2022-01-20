@@ -42,6 +42,51 @@ Issue resolution status reflects the current state of the given issue. Below are
 * <B>Closed:</B> The Issue has been verified as resolved and closed by the tester.
 ![](https://ipfs.infura.io/ipfs/QmTbZaVMotBVovqy4xzSgc8U2CYyaDcwyjkL6JYvj6wiui)
 
+## The industry standard naming convention
+User Story Titles
+A user story is a behavior or feature that a solution needs to implement in order to fulfil the needs of a user.
+
+The proposed formats for <B>user story titles</B> are:
+```
+* As <a> <persona/type of user>, I want <something> so that <some reason> (e.g. As Sam Spends a lot, I want to one-click purchase so that I can get my goods as quickly as possible)
+* As a <persona/type of user>, I want <something> (e.g. As a User, I want to create a task)
+* <persona/type of user> <performs action on> <thing> (e.g. User visits home page OR User creates a task)
+```
+
+<B>Bug Titles</B>
+A bug is a problem that impairs a product or service’s functionality.
+
+The proposed formats for bug titles are:
+```
+* <person/type of user> can’t <perform action/get result they should be able to> (e.g. New User can’t view home screen).
+*  When <performing some action/event occurs>, the <name of the feature name> doesn’t work
+* <system feature> doesn’t work
+*  <system feature> should <expected behavior> but doesn’t
+*  <system feature> <is not/does not> <expected behavior>
+*  <persona/user type> <gets result> but should <get different result>
+*  <quick name>. <one of the formats above> (e.g. “Broken button. New User can’t click the Next button on Step 2 of the Wizard”).
+```
+
+ <B>New Feature Titles</B>
+This type of task is mostly used with services or components that are somewhat removed from the end user, such as API endpoints.
+
+The proposed title formats for new features are:
+```
+Implement <endpoint> (e.g. Implement POST /api/v1/users)
+Create endpoint <endpoint> (e.g. Create endpoint POST /api/v1/users)
+```
+
+<B>Improvement Titles</B>
+Improvement tasks are usually minor changes to functionality.
+
+The proposed title formats for improvements are:
+```
+* <endpoint> > also <additional functionality> (e.g. POST /api/v1/users > also accept date of birth)
+* Make <feature> run faster
+* Improve the performance of <feature/screen/endpoint>
+* Update <feature> <with/to> <update>
+* Rename <feature/text> to <new name>
+```
 ## Issue guidelines:
 
 * Don't raise two issues in one issue ticket. Open separate ticket for each issue.
