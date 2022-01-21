@@ -1,30 +1,47 @@
-## Pull Request guidelines
+## What is a Pull Request?
 
-* If you are an outside contributor, please fork the repository you would like to contribute. See the GitHub documentation for [forking a repo](https://docs.github.com/en/get-started/quickstart/fork-a-repo) if you have any questions about this. if your not contributors you can clone the repository to your local workspace.
+A pull request (sometimes called merge requests) is a review request, is done by someone in the team to check the changes on a branch before merging into another branch.
+The changes being proposed could be either minor or major changes to the project. When a pull request is initiated, developers or maintainers of the project are able to review the proposed changes, suggest edits, and approve the proposed changes to be merged.
 
-* Make sure the repository can build and all tests pass, as well as follow the current coding guidelines.
 
-* Pull requests should create when you merge the changes to develop/master branch.
+## Why Use Pull Requests?
+* to check whether coding guidelines  are followed.
+* to check the code is tested thoroughly and has no issues.
+* to check if code addresses given requirements
+* to educate other team members about the changes made.
 
-* while creating the PR it should refer to the Zen Hub ticket it is addressing. It should defined in the form {Project Name}-{number} tag as the first part of the title where {Project Name} in the Zen Hub team and {number} is the Zen Hub ticket number. Example: VEFramework-11. The ticket number should be part of the title not the PR body.
+## Merge/Pull Request guidelines
+
+* If you are a contributor, 
+               <p>&emsp; please fork the repository you would like to contribute to.</p> 
+               <p>&emsp;See the GitHub documentation for [forking a repo](https://docs.github.com/en/get-started/quickstart/fork-a-repo)</p> 
+ If your developer/Maintainer you can clone the repository to your local workspace.
+
+* Make sure that changes follow the  coding guidelines, completes the build successfully and passes all tests.
+
+* while commiting the changes follow the commit messages guidelines.
+      <br><B>Refer:</B>https://docs.gitlab.com/ee/development/contributing/merge_request_workflow.html#commit-messages-guidelines</br>
+      <br><B>Refer:</B>https://cbea.ms/git-commit/</br>
+
+* Pull requests should be created when you merge the changes to develop/master branch.
+
+* while creating the PR it should refer to the Zen Hub ticket it is addressing. 
+  <br>It should defined in the form {Project Name}-{number} tag as the first part of the title where {Project Name} in the Zen Hub and {number} is the Zen Hub ticket number.</br> 
+Example: VEFramework-11. The ticket number should be part of the title not the PR body.
 
 * Include a title that provides a one sentence overview of the purpose of the PR. 
 
 * Description should contain complete information of the changes being made .
 
-* Each contributor may only create one pull request at a time. Once your pull request has been merged, you can post a second one. 
-   We have this rule in place due to  limited resources - if everyone was allowed to post multiple pull requests  will not be able to review them 
-   properly.
+* Each contributor may only create one pull request at a time. Once your pull request has been merged, you can create another one. 
 
-*  If the pull request has serious issues, or would require a significant rewrite to be acceptable, we might closed it and will not be allowed to 
-    open a new one. So please be careful when posting a PR.
+*  If the pull request has issues, or would require a significant rewrite to be acceptable, request will be rejected.
 
-*  All pull request must have test units. if  for some reason it is not possible to add tests, please let us know and explain why. In that case, you'll 
-   need to tell us what steps you followed to manually test your changes.
+*  All pull request must have test units. if  for any reason, the tests are not added, please explain the reason. In that case, explained the steps followed to test your changes.
 
-* Maintainers, contributors and the community can participate in reviewing pull-requests
+*   Maintainers/ contributors/Developers can participate in reviewing pull-requests
 
-*  At least two reviewers approvals required before the pull-request can be merged.
+* An approval required from at least two approvers before changes can be merged.
 
 
 
@@ -33,10 +50,6 @@
 
 
 
-## Merge Request guidelines
 
-* clone the project into your local workspace.
-* Create a   branch to work on the changes (don’t work off your default branch).
-* Write the code and test .
-* If you are maintaining documentation, make sure to follow the documentation guidelines.
-* Follow the commit messages guidelines.
+
+
