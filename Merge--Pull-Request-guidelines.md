@@ -23,10 +23,10 @@ A pull request (sometimes called merge requests) is a review request, is done by
       <br><B>Refer:</B>https://docs.gitlab.com/ee/development/contributing/merge_request_workflow.html#commit-messages-guidelines</br>
       <br><B>Refer:</B>https://cbea.ms/git-commit/</br>
 
-* Pull requests should be created when you merge the changes to develop/master branch.
+* Pull requests should be created when you merge the changes to develop/master branch. Always get the latest version from the source branch before merging.
 
 * while creating the PR it should refer to the Zen Hub ticket it is addressing. 
-  <br>It should defined in the form {Project Name}-{number} tag as the first part of the title where {Project Name} in the Zen Hub and {number} is the Zen Hub ticket number.</br> 
+  <br>It should defined in the form {Story/Bug number}-{Project Name} tag as the first part of the title where {Story/Bug number}is the Zen Hub ticket number and {Project Name} in the Zen Hub .</br> 
 Example: VEFramework-11. The ticket number should be part of the title not the PR body.
 
 * Include a title that provides a one sentence overview of the purpose of the PR. 
