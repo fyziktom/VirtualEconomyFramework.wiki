@@ -5,7 +5,7 @@ A pull request (sometimes called merge requests) is a review request, is done by
 
 
 ## Why Use Pull Requests?
-* to check whether coding guidelines  are followed.
+* to check whether [coding guidelines](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Code-Review-Guidelines)  are followed.
 * to check the code is tested thoroughly and has no issues.
 * to check if code addresses given requirements
 * to educate other team members about the changes made.
