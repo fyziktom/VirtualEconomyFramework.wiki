@@ -1,7 +1,7 @@
 ## What is a Pull Request?
 
 A pull request (sometimes called merge requests) is a review request, is done by someone in the team to check the changes on a branch before merging into another branch.
-The changes being proposed could be either minor or major changes to the project. When a pull request is initiated, developers or maintainers of the project are able to review the proposed changes, suggest edits, and approve the proposed changes to be merged.
+<br>The changes being proposed could be either minor or major changes to the project. When a pull request is initiated, developers or maintainers of the project are able to review the proposed changes, suggest edits, and approve the proposed changes to be merged.</br>
 
 
 ## Why Use Pull Requests?
