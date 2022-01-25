@@ -8,6 +8,6 @@
 ![Application Architecture](https://gateway.ipfs.io/ipfs/QmcbHYZNACGxbqrdBBxdBtcpEVxxaiBSx6mQJDiX9kg7ey)
 
 ### Payment Transaction
-
+![Payment Transaction I](https://gateway.ipfs.io/ipfs/QmVcGSPa48ACvdiVWrm3jNVzWdFnwEx3NHFi7TU9EKTdxa)
 
 ### Token Transaction
