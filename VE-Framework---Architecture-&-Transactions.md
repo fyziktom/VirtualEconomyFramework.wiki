@@ -12,3 +12,6 @@
 
 * ### Neblio Block Explorer
 ![Neblio block explorer](https://gateway.ipfs.io/ipfs/QmVGrUpQENrxBJRvo7Uyri9jbiCNinzCSXrFsmP6ykGFBw)
+
+* ### Payment Transaction JSON explained
+![Transaction JSON I](https://gateway.ipfs.io/ipfs/QmYejmNWuepa7dSaaFtaik9576x4vRtvdxf1jZcyu4hFCU)
