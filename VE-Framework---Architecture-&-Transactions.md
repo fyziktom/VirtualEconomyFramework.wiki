@@ -15,3 +15,5 @@
 
 * ### Payment Transaction JSON explained
 ![Transaction JSON I](https://gateway.ipfs.io/ipfs/QmYejmNWuepa7dSaaFtaik9576x4vRtvdxf1jZcyu4hFCU)
+
+![Transaction JSON II](https://gateway.ipfs.io/ipfs/QmVcQyjCh3ALth5ysfxT34NxcsD86bbZdFFJA5FKa7ish7)
