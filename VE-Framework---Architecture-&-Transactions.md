@@ -23,4 +23,4 @@
 
 ![NFT Transaction in Neblio block explorer](https://gateway.ipfs.io/ipfs/QmVyXKDsh7zhYv14cgDCNyZ3Jcm6pYGQpwinafhpwXab1k)
 
-
+![NFT vs Payment Transaction](https://gateway.ipfs.io/ipfs/QmbKRQUs1Hu5gxjvAgjGzNk1xeGa1tRoam6C62rwvNSNdr)
