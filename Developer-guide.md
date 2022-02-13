@@ -140,7 +140,7 @@ URL: https://ntp1node.nebl.io/ntp1/addressinfo/NhWcPXoaG4QntLWJMmtAN3q1mPBBrFHqN
 
 ### File: NeblioTransactionHelpers.cs
 ```
-/// <summary>
+        /// <summary>
         /// check actual supply for minting on some address. It is just for VENFT tokens now. 
         /// Function will also load token metadta if it has not loaded yet.
         /// </summary>
