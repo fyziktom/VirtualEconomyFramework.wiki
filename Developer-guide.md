@@ -39,7 +39,7 @@
 
             var totalAmount = 0.0;
             foreach (var u in utxos)
-                totalAmount += (double)u.Tokens.ToArray()?[0]?.Amount;
+                **totalAmount += (double)u.Tokens.ToArray()?[0]?.Amount;**
 
             if (TokensInfo.TryGetValue(tokenId, out var info))
                 return (totalAmount, info);
