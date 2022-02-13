@@ -170,3 +170,58 @@ URL: https://ntp1node.nebl.io/ntp1/addressinfo/NhWcPXoaG4QntLWJMmtAN3q1mPBBrFHqN
         }
 
 ```
+
+##5. Mint new nft (profile)
+### File: NeblioAccountBase.cs
+```
+ /// <summary>
+        /// Mint new NFT. It is automatic function which will decide what NFT to mint based on provided type in the NFT input
+        /// </summary>
+        /// <param name="tokenId"></param>
+        /// <param name="NFT">Input carrier of NFT data. It must specify the type</param>
+        /// <returns></returns>
+        public async Task<(bool, string)> MintNFT(INFT NFT, string receiver = "")
+        {
+            var nft = await NFTFactory.CloneNFT(NFT);
+
+            if (IsLocked())
+            {
+                await InvokeAccountLockedEvent();
+                return (false, "Account is locked.");
+            }
+            var res = await CheckSpendableNeblio(0.001);
+            if (res.Item2 == null)
+            {
+                await InvokeErrorDuringSendEvent(res.Item1, "Not enough spendable Neblio inputs");
+                return (false, res.Item1);
+            }
+            var tres = await CheckSpendableNeblioTokens(NFT.TokenId, 3);
+            if (tres.Item2 == null)
+            {
+                await InvokeErrorDuringSendEvent(tres.Item1, "Not enough spendable Token inputs. You need 3 tokens as minimum input.");
+                return (false, tres.Item1);
+            }
+
+            try
+            {
+                var rtxid = await NFTHelpers.MintNFT(Address, AccountKey, nft, res.Item2, tres.Item2, receiver);
+
+                if (rtxid != null)
+                {
+                    await InvokeSendPaymentSuccessEvent(rtxid, "Neblio NFT Minted");
+                    if (NFT.Type == NFTTypes.Profile)
+                        Profile = NFT as ProfileNFT;
+
+                    return (true, rtxid);
+                }
+            }
+            catch (Exception ex)
+            {
+                await InvokeErrorDuringSendEvent(ex.Message, "Unknown Error");
+                return (false, ex.Message);
+            }
+
+            await InvokeErrorDuringSendEvent("Unknown Error", "Unknown Error");
+            return (false, "Unexpected error during send.");
+        }
+```
