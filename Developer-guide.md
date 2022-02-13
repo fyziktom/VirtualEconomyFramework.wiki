@@ -66,6 +66,7 @@
 
 ```
 URL: https://ntp1node.nebl.io/ntp1/addressinfo/NhWcPXoaG4QntLWJMmtAN3q1mPBBrFHqNV
+```
 {
 	"address": "NhWcPXoaG4QntLWJMmtAN3q1mPBBrFHqNV",
 	"utxos": [
@@ -116,7 +117,7 @@ URL: https://ntp1node.nebl.io/ntp1/addressinfo/NhWcPXoaG4QntLWJMmtAN3q1mPBBrFHqN
 		}
 	]
 }
-
+```
 
 
 
