@@ -1,8 +1,9 @@
 ### Class Diagram
-
+***
 ![class diagram](https://ipfs.infura.io/ipfs/QmNMRnzbZvjJJjvm9SNoPCsBr9LZj219A4QfPyZmFtwNG8)
 
 ### Loading Address Info after unlocking account
+***
 ```
 	/// <summary>
         /// Return address info object. this object contains list of Utxos.
@@ -48,7 +49,8 @@ URL: https://ntp1node.nebl.io/ins/addr/NhWcPXoaG4QntLWJMmtAN3q1mPBBrFHqNV
 
 Response: 
 {
-	"addrStr": "NhWcPXoaG4QntLWJMmtAN3q1mPBBrFHqNV",	"balance": 1.0001,
+	"addrStr": "NhWcPXoaG4QntLWJMmtAN3q1mPBBrFHqNV",
+	"balance": 1.0001,
 	"balanceSat": 100010000,
 	"totalReceived": 1.0001,
 	"totalReceivedSat": 100010000,
@@ -58,7 +60,9 @@ Response:
 	"unconfirmedBalanceSat": 0,
 	"unconfirmedTxApperances": 0,
 	"txApperances": 2,
-	"transactions": [		"7a885337305949d0ec63dae17d5e41376b5c69fdc362b1566fd163b9c2770a6a",		"2e8dd7f48903152d073bca039d5881d59b5deecb3b1a999b8af7049e2518b71e"
-	]
+	"transactions": [
+			"7a885337305949d0ec63dae17d5e41376b5c69fdc362b1566fd163b9c2770a6a",
+			"2e8dd7f48903152d073bca039d5881d59b5deecb3b1a999b8af7049e2518b71e"
+			]
 }
 ```
