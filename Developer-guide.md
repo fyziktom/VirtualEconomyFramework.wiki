@@ -1,5 +1,4 @@
 ## Class Diagram
-***
 ![class diagram](https://ipfs.infura.io/ipfs/QmNMRnzbZvjJJjvm9SNoPCsBr9LZj219A4QfPyZmFtwNG8)
 
 ## Unlocking account
