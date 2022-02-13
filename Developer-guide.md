@@ -1,130 +1,50 @@
 ## Class Diagram
 ![class diagram](https://ipfs.infura.io/ipfs/QmNMRnzbZvjJJjvm9SNoPCsBr9LZj219A4QfPyZmFtwNG8)
 
-## Unlocking account
-### File: VENFTApp-Blazor\Components\Account\UnlockAccount.razor
+## How to get Source Tokens Balance for a given address
+### File: NeblioAccountBase.cs
 ```
-private async Task UnlockAccountConfirm(MouseEventArgs e)
-    {
-        try
+        /// <summary>
+        /// Reload actual VENFT minting supply based on already loaded list of address utxos
+        /// </summary>
+        /// <returns></returns>
+        public async Task ReloadMintingSupply()
         {
-            AppData.Account.FirsLoadingStatus -= FirstLoadingStatusHandler;
-            AppData.Account.FirsLoadingStatus += FirstLoadingStatusHandler;
-            if (string.IsNullOrEmpty(UnlockPassword))
-                return;
-            if (UnlockPassword.Length < 5)
-                return;
+            var mintingSupply = await NeblioTransactionHelpers.GetActualMintingSupply(Address, NFTHelpers.TokenId, AddressInfoUtxos);
+            SourceTokensBalance = mintingSupply.Item1;
 
-            state = "Unlocking Account...";
-            unlockingAccount = true;
-            StateHasChanged();
-
-            var pass = UnlockPassword;
-
-            if (string.IsNullOrEmpty(address))
-                address = await localStorage.GetItemAsync<string>("address");
-
-            key = await localStorage.GetItemAsync<string>("key");
-
-            AppData.Account.RunningAsVENFTBlazorApp = true;
-
-            await Task.Delay(50);
-            var resload = false;
-            if (VEDLDataContext.AllowCache)
-            {
-                try
-                {
-                    var cch = await localStorage.GetItemAsync<IDictionary<string, VEDriversLite.NFT.Dto.NFTCacheDto>>("nftcache");
-                    resload = await AppData.Account.LoadCacheNFTsFromString(cch);
-                    if (!resload) Console.WriteLine("Cannot load data from cache.");
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine("Cannot load data from cache." + ex.Message);
-                }
-            }
-
-            try
-            {
-                resload = await AppData.Account.LoadAccount(pass, key, address);
-            }
-            catch(Exception ex)
-            {
-                Console.WriteLine("Cannot load the Main Account. " + ex.Message);
-            }
-
-            if (resload)
-            {
-                state = "Loading Bookmarks...";
-                await Task.Delay(50);
-                StateHasChanged();
-                try
-                {
-                    if (AppData.Account.Bookmarks.Count == 0)
-                    {
-                        var bookmarks = await localStorage.GetItemAsync<string>("bookmarks");
-                        if (bookmarks == "{}" || bookmarks == "[]")
-                            bookmarks = string.Empty;
-
-                        if (!string.IsNullOrEmpty(bookmarks))
-                            await AppData.Account.LoadBookmarks(bookmarks);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine("Cannot load bookmarks!" + ex.Message);
-                }
-
-                state = "Loading SubAccounts...";
-                await Task.Delay(50);
-                StateHasChanged();
-
-                await LoadSubAccounts();
-                await Task.Delay(50);
-
-                if (VEDLDataContext.AllowCache)
-                {
-                    // save cached NFTs
-                    try
-                    {
-                        var nftcache = await AppData.Account.CacheNFTs();
-                        if (!string.IsNullOrEmpty(nftcache))
-                            await localStorage.SetItemAsync("nftcache", nftcache);
-                    }
-                    catch (Exception ex)
-                    {
-                        Console.WriteLine("Cannot save data to cache." + ex.Message);
-                    }
-                }
-
-                state = "Unlocking Doge Account...";
-                await Task.Delay(50);
-                StateHasChanged();
-                await LoadDogeAccount();
-
-                await Task.Delay(100);
-                unlockAcocuntModalVisible = false;
-                unlockingAccount = false;
-
-                accountUnlockingError = false;
-                unlockOrClearCashMessage = false;
-
-                StateHasChanged();
-                await AccountUnlocked.InvokeAsync("OK");
-            }
         }
-        catch (Exception ex)
-        {
-            accountUnlockingError = true;
-            Console.WriteLine("Cannot unlock the account. " + ex.Message);
-        }
-        finally
-        {
-            UnlockPassword = string.Empty;
-            AppData.Account.FirsLoadingStatus -= FirstLoadingStatusHandler;
-            unlockingAccount = false;
-            StateHasChanged();
-        }
-    }
 ```
 
+### File: NeblioTransactionHelpers.cs
+```
+/// <summary>
+        /// check actual supply for minting on some address. It is just for VENFT tokens now. 
+        /// Function will also load token metadta if it has not loaded yet.
+        /// </summary>
+        /// <param name="address">address which has utxos</param>
+        /// <param name="addressinfo">if you have already loaded address info with utxo list provide it to prevent unnecessary API requests</param>
+        /// <returns></returns>
+        public static async Task<(double, GetTokenMetadataResponse)> GetActualMintingSupply(string address, string tokenId, GetAddressInfoResponse addressinfo = null)
+        {
+            var res = await NeblioTransactionHelpers.GetAddressTokensUtxos(address, addressinfo);
+            var utxos = new List<Utxos>();
+            foreach (var r in res)
+            {
+                var toks = r.Tokens.ToArray()?[0];
+                if (toks != null && toks.Amount > 1)
+                    if (toks.TokenId == tokenId)
+                        utxos.Add(r);
+            }
+
+            var totalAmount = 0.0;
+            foreach (var u in utxos)
+                totalAmount += (double)u.Tokens.ToArray()?[0]?.Amount;
+
+            if (TokensInfo.TryGetValue(tokenId, out var info))
+                return (totalAmount, info);
+            else
+                return (totalAmount, null);
+        }
+
+```
