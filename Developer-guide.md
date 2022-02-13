@@ -171,7 +171,8 @@ URL: https://ntp1node.nebl.io/ntp1/addressinfo/NhWcPXoaG4QntLWJMmtAN3q1mPBBrFHqN
 
 ```
 
-##5. Mint new nft (profile)
+## 5. Mint new nft (profile)
+
 ### File: NeblioAccountBase.cs
 ```
  /// <summary>
