@@ -1,7 +1,8 @@
 ## Class Diagram
 ![class diagram](https://ipfs.infura.io/ipfs/QmNMRnzbZvjJJjvm9SNoPCsBr9LZj219A4QfPyZmFtwNG8)
 
-## How to find TotalBalance (TotalUnConfirmedBalance + TotalSpendableBalance) for a given address
+## Find TotalBalance (TotalUnConfirmedBalance + TotalSpendableBalance) for a given address
+## Find UTXOs for a given address
 ### File: NeblioAccountBase.cs
 ```
         public async Task ReloadUtxos()
@@ -122,7 +123,7 @@ URL: https://ntp1node.nebl.io/ntp1/addressinfo/NhWcPXoaG4QntLWJMmtAN3q1mPBBrFHqN
 
 
 
-## How to get Source Tokens Balance for a given address
+## Find Source Tokens Balance for a given address
 ### File: NeblioAccountBase.cs
 ```
         /// <summary>
