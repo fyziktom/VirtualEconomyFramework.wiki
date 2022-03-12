@@ -1,3 +1,7 @@
+# Important note!
+
+This description is used just in the VEconomy. The VEDriversLite uses integrated drivers and whole VENFT App uses these drivers. We will prepare the detailed description soon.
+
 # NFT in VEconomy
 
 In VEconomy application you can create your own unique NFTs which are stored in blockchain. It is unique tokens derived from VENFT token (Neblio NTP1). This token can be tracked backward to proof its ownership and all transactions. This can help you to sell you intellectual property or any other asset what you want to offer in smart contract.
