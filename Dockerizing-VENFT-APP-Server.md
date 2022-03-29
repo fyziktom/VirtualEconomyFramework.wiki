@@ -47,11 +47,28 @@ docker run -d --name=DockerizedVENFTAppServerAppSettings -p 8080:80 -v /d/RSqr/C
 
 **1. Scan for Security Vulnerabilities**
 
-> **Do**: Perform active scans of your Docker images to identify key vulnerabilities. Several tools are available, including Docker Scan, which is built into the Docker CLI.
+**Do**: Perform active scans of your Docker images to identify key vulnerabilities. Several tools are available, including Docker Scan, which is built into the Docker CLI.
 
-> **Why**: Scans assess the operating system packages installed in the image and match them against known lists of Common Vulnerabilities and Exposures (CVEs). Suggested remediation steps are provided for each detected problem.
+**Why**: Scans assess the operating system packages installed in the image and match them against known lists of Common Vulnerabilities and Exposures (CVEs). Suggested remediation steps are provided for each detected problem.
 
-> **Benefit**: Avoids issues slipping into production. 
+**Benefit**: Avoids issues slipping into production. 
 
-> **DEVOPS Note**: Add a scan to the image build stage of your CI pipeline to help protect us from developers unwittingly adding risky packages to your image.
+**DEVOPS Note**: Add a scan to the image build stage of your CI pipeline to help protect us from developers unwittingly adding risky packages to your image.
+
+**2. Remove Unneeded Dependencies/ Keep images small**
+
+**Do**: Keep Docker images as minimal as possible. Don’t install any packages or libraries that your application doesn’t actually use. As you’ll rarely interact with running containers yourself, there’s no point in adding common CLI utilities on the off chance you might want them later. 
+
+**Why**: Streamlining your builds to include just the bare essentials makes for smaller image sizes, faster builds, and a reduced attack surface. Less network bandwidth will be used when transferring images to registries and hosting providers.
+
+**Benefit**: Maintaining this practice will help your Dockerfile stay focused on containerizing your application instead of an entire OS environment.
+
+**3. Secure Injected Credentials**
+
+**Do**: Configuration keys and secret sensitive data must be supplied to individual containers, not the images they’re built from. This is one of the most common and dangerous Dockerfile issues. It can be tempting to copy config files as part of your build. This is an anti-pattern that should be avoided.
+
+
+**Why**: Anything copied as part of your Dockerfile is baked into your image and accessible to anyone who can access it. If a file is added containing a database password, we have exposed those secrets to all the users with access to your image registry.
+
+**Benefit/Solution**: Using environment variables, config files mounted into a volume, or Docker’s dedicated secrets mechanism to inject data when containers start avoids accidental information exposure and ensures your images are reusable across environments.
 
