@@ -142,5 +142,9 @@ Because ADD possesses this extra magic, it’s advisable to use COPY as your
 
 **Sign images**: Take this even further by requiring your development, testing, and security teams to sign images before they are deployed into production. 
 
+**References**
+https://docs.docker.com/develop/dev-best-practices/
+https://www.qovery.com/blog/best-practices-and-tips-for-writing-a-dockerfile
+https://docs.docker.com/develop/develop-images/dockerfile_best-practices/
 
 
