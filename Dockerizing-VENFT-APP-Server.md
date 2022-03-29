@@ -88,5 +88,59 @@ docker run -d --name=DockerizedVENFTAppServerAppSettings -p 8080:80 -v /d/RSqr/C
 
 **Benefit**: Using version control lets you track, revert, and review the changes you make to your Dockerfile. It will be a useful starting point to debug issues if you build a new image and then find that it fails when deployed.
 
+**6. Create Stateless, Reproducible Containers**
+
+**Do**: Docker containers should be ephemeral and completely stateless. 
+
+**Why**: Images need to define reproducible builds: the exact same image should be built each time you run docker build with a single Docker file. This is aided by specifying exact versions of the packages you install, as the latest, release, or even v1 could change significantly in the future.
+
+Another trait of reproducible builds is the absence of side effects. Builds are meant to create containers, not to update data in your database, push artifacts into your CI system, or send you emails about progress. Those are all jobs to be performed in a separate stage in your pipeline.
+
+**Benefit**: Heeding these practices ensures that the image you built through docker build in a week will be the same as the one you built through docker build today. This makes it much easier to back up your data. Docker registries can quickly become large, but properly built images don’t necessarily need to be archived. If you do lose your registry, you’ll be able to quickly rebuild replicas of your images from the Docker files in your source repositories.
+
+**7. Handle Multiline Arguments**
+
+**Do**: Combine as many commands as possible into a single RUN instruction
+
+**Why**:  It helps facilitate layer caching.
+
+**Benefit**: It’s inevitable that some Dockerfile instructions will become long and unwieldy. This is especially true of RUN instructions that execute commands within the container. 
+
+**Note**: The drawback with multiline arguments is to have very long lines in your Dockerfile.
+To mitigate this issue, you should combine multiple lines with backslashes. This makes your Dockerfile easier to read so newcomers can quickly scan through the instructions. Docker suggests that you sort lines alphabetically; while this won’t be possible in all command sequences, it works well for lists of packages and other downloaded files.
+
+Ex: 
+
+`RUN apt-get update && \   `
+        `apt-get install -y apache2 &&\   `
+        `service apache2 restart`
+
+**8. Know the Difference Between CMD and ENTRYPOINT**
+
+CMD and ENTRYPOINT are two instructions used to define the process that’s run in your container. ENTRYPOINT sets the process that’s executed when the container first starts. This defaults to a shell, /bin/sh. CMD provides the default arguments for the ENTRYPOINT process.
+
+The following pair of instructions results in date +%A running when the container is created:
+ENTRYPOINT ["date"]CMD ["+%A"]
+
+Setting a custom ENTRYPOINT lets image users quickly access your CLI binaries without having to specify their full path. When you use docker run, Docker overrides the CMD but reuses the ENTRYPOINT
+
+`docker run my-image:latest +%B`
+
+The above command would start the container and run date +%B
+
+**9. Use COPY Instead of ADD**
+
+Dockerfiles support two similar but subtly different instructions. ADD and COPY both let you add existing files to your image; whereas COPY only works with local files on your host, ADD also accepts remote URLs and automatically extracts tar archives. A simple ADD archive.tar has very different results from COPY archive.tar because the version using ADD will copy the contents of the archive, not the archive file itself.
+
+Because ADD possesses this extra magic, it’s advisable to use COPY as your go-to when copying content from your file system. ADD creates unnecessary ambiguity, especially when referencing archive files, which means it should be reserved for use when it’s really needed. This helps you communicate your intentions to other contributors who might work with your Dockerfile.
+
+**10. Use CI/CD for testing and deployment**
+
+**Do**: Use Docker Hub or another CI/CD pipeline to automatically build and tag a Docker image and test it when a pull request is created.
+
+**Why**:  To ensure the image has been tested and signed off by, for instance, development, quality, and security teams before an image is deployed into production.
+
+**Sign images**: Take this even further by requiring your development, testing, and security teams to sign images before they are deployed into production. 
+
 
 
