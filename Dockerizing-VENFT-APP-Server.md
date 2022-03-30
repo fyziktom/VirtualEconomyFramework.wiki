@@ -4,15 +4,15 @@ Docker is a high-level virtualization platform that lets you package software a
 
 **Dockerfiles **can include several kinds of instructions, such as **RUN**, to execute a command in the container’s file system, and **COPY **to add files from your host.
 
-FROM ubuntu:latest
-COPY /source /destination
-RUN touch /example-demo
+`FROM ubuntu:latest`
+`COPY /source /destination`
+`RUN touch /example-demo`
 
 Three instructions are used here: FROM, which defines the base image from which yours will inherit; COPY, which lets you add files from your host to paths inside the container; and RUN, which is a pass-through for executing commands inside the container’s file system.
 
 ### Steps
 
-* Install docker based on the targe operating system: https://docs.docker.com/get-docker/
+* Install docker based on the target operating system: https://docs.docker.com/get-docker/
 
 * Clone or Download the latest code from Github: https://github.com/fyziktom/VirtualEconomyFramework
 
@@ -20,14 +20,14 @@ Three instructions are used here: FROM, which defines the base image from which
 
 * Execute the following command from the root folder of the solution to create the image
 
-> * docker build -t venftappserver -f venftapp-server\Dockerfile .
+> * `docker build -t venftappserver -f venftapp-server\Dockerfile .`
 > > * -t – represents tag. Venftappserver is the tag in this case
 > > * -f – represents the docker file location
 
 
 * Run the following command after the image is created at step #4.
 
-> * docker run -d -p 8080:80 --name DockerizedVENFTAppServer venftappserver
+> * `docker run -d -p 8080:80 --name DockerizedVENFTAppServer venftappserver`
 
 > > * -p – represents port mapping and specifies what port on the host machine to map the port the app is listening on in the container. 8080 is exposed and will be used to access the application. This port is mapped to port 80 within the container. 
 > > * --name – assigns a name to the container, DockerizedVENFTAppServer in this case.
@@ -39,7 +39,7 @@ Three instructions are used here: FROM, which defines the base image from which
 
 To bind mount a volume to override Appsettings.json from host to the container execute the following command
 
-docker run -d --name=DockerizedVENFTAppServerAppSettings -p 8080:80 -v /d/RSqr/CORUZANT/Temp/appsettings.json:/app/appsettings.json venftappserver
+`docker run -d --name=DockerizedVENFTAppServerAppSettings -p 8080:80 -v /d/RSqr/CORUZANT/Temp/appsettings.json:/app/appsettings.json venftappserver`
 
 -v :  Bind mount a volume <<**file path on the host machine**>>:<<**file path on the container**>>
 
