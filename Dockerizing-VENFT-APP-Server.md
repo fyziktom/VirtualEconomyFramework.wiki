@@ -2,6 +2,10 @@
 
 Docker is a high-level virtualization platform that lets you package software as isolated units called containers. Containers are created from images that include everything needed to run the packaged workload, such as executable binaries and dependency libraries. Images are defined in Dockerfiles. These resemble sequential scripts that are executed to assemble an image. 
 
+**Docker Architecture**
+
+![Docker Architecture](https://ipfs.infura.io/ipfs/QmVbYETrkzpL4FShCjTCwtUvA9HdaBJXXgDbzfZ32Asg3e)
+
 **Dockerfiles **can include several kinds of instructions, such as **RUN**, to execute a command in the container’s file system, and **COPY **to add files from your host.
 
 `FROM ubuntu:latest`
