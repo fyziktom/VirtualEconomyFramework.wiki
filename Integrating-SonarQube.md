@@ -36,3 +36,39 @@ SonarQube provides enormous value to the development teams. The development team
 
 ## Signup with any one of the Providers credentials
 ![](https://ipfs.infura.io/ipfs/QmTu1BZ3y5rc1buVsvdwCuQzsFwWm1ueXgxFUXothzow1M)
+
+## After signup success you will navigate to Homepage.​
+![](https://ipfs.infura.io/ipfs/QmeUPd9sMfH5Swc7X4UHfVNQsosvWtoAePVcr96vkNP2Te)
+
+## Select the project from your select repositories to analyze
+![](https://ipfs.infura.io/ipfs/QmQUgdUf4qjLePXbnVjZqQ8cfUXoye1ftzoANPesdweNwk)
+
+## Generating  the Sonar token:​
+
+By using token users don't need to provide a password (so when running analyses on your code, the property sonar. Password is optional). Using a token is the preferred method over using a login and password.​
+
+**You can generate new tokens at User > My Account > Security​**
+
+![](https://ipfs.infura.io/ipfs/QmYLGTrM2QUvNMDg138hrKvntL3PmWNaXm8oQaLAkbjGyi)
+
+![](https://ipfs.infura.io/ipfs/QmSrDjdz8wVXv8UppZdyBLtWY1aChVo53fP21h8hPvjRSu)
+
+Revoking a token​
+
+​You can revoke an existing token at User > My Account > Security by clicking the Revoke button next to the token.​
+
+## How to Integrate the sonar cloud with GitHub Action​
+
+In GitHub Actions secrets user need to configure sonar token which was generated in sonar qube tool.
+​
+![](https://ipfs.infura.io/ipfs/QmbGUVGKAedQxntS8bYpsR1H1pdBZ5kda2uBxvdRFPMqH9)
+
+## Create SonarQube workflow in github action​
+
+![](https://ipfs.infura.io/ipfs/QmPNC3tKRT51GRe5w7i2p58TB124siBkndtFB2crj3Xp5z)
+
+## Run the workflow in github action​​
+![](https://ipfs.infura.io/ipfs/QmbGVLLat9qFskfzzv1mUUx77PMVhNro7GuGN1YYM53quE)
+
+## Check the generated report in Sonar Cloud​
+![](https://ipfs.infura.io/ipfs/QmQ31XjPFbdt4bk568HPVsVsjZALnNUssaUtacJ3GQ3ZUE)
