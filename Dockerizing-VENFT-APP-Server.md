@@ -47,6 +47,28 @@ To bind mount a volume to override Appsettings.json from host to the container e
 
 -v :  Bind mount a volume <<**file path on the host machine**>>:<<**file path on the container**>>
 
+### Spinning up a docker instance after downloading docker image from IPFS
+
+1. Download the docker image from IPFS: https://ipfs.infura.io/ipfs/QmVbAZqz8xSrfcPaeJx7cJx3BW8p5jZ4784GF7NhhLLpxy
+
+2. Step #1 will download a file, download.tar
+
+3. Use the following command to load the image in your local docker host:
+
+   `docker load -i download..tar`
+
+4. Now type the following command to see if the image was created.
+
+   `docker images'
+ 
+5. The image should be listed with repository name as 'venftappserver' and Tag as 'Latest'
+
+6. Run the following command to create the docker instace
+
+   `docker run -d -p 8090:80 --name IPFSVENFTAppServer venftappserver`
+
+7. Try to access the url, http://localhost:8090/swagger/index.html in a web browser of your choice
+
 ### Best Practices
 
 **1. Scan for Security Vulnerabilities**
