@@ -17,6 +17,6 @@
 
 7. To install nebliod image, run the following command
 
-`   sudo docker run -i -t --rm --name nebliod -v $HOME/neblio-data:/ro`
+` sudo docker run -i -t --rm --name nebliod -v $HOME/neblio-data:/root/.neblio -p 6325:6325 neblioteam/nebliod`
 
 8. Once the installation is successful, rpcuser and rpcpassword will be output on the screen. Please store them securely for later use.
