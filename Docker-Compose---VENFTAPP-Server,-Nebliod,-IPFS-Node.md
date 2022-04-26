@@ -116,7 +116,9 @@ To stop the containers, go to the folder where docker-compose.yml is available a
 `sudo docker-compose down`
       
 
+### Docker Compose Screen shot
+***
       
-
+![docker-compose.yml](https://ipfs.infura.io/ipfs/QmPkKQ5WufLVUnCRdA8U3J41YSTpBj3Wp3d8yMNsGXXrup)
 
       
