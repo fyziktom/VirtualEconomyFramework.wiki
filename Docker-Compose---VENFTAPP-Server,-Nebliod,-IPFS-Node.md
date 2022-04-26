@@ -1,3 +1,6 @@
+### **Install Docker Compose on Ubuntu**
+***
+
 **Step 1**: Log in to the Server & Update the Server OS Packages. Start by updating the default repository to ensure you download the latest Docker Compose:
 
 `sudo apt update `
@@ -31,8 +34,9 @@ The command instructs the system to save the file in the /usr/local/bin/ directo
 `sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose`
 
 
-Uninstall Docker Compose on Ubuntu
--------------------------------------
+### **Uninstall Docker Compose on Ubuntu**
+***
+
 
 **Step 1**: Delete the Binary
 
@@ -47,3 +51,65 @@ Uninstall Docker Compose on Ubuntu
 Finally, remove the unwanted software dependencies by running:
 
 `sudo apt autoremove`
+
+### **Docker Compose file**
+***
+
+version: '3.3'
+
+services:
+
+   ipfs:
+
+     image: ipfs/go-ipfs:latest
+
+     container_name: ipfs_host_latest
+
+    volumes:
+
+      - ./home/ipfs/data:/data/ipfs
+
+      - ./home/ipfs/staging:/export
+
+    ports:
+
+      - "4001:4001"
+
+      - "127.0.0.1:8080:8080"
+
+      - "127.0.0.1:8081:8081"
+
+      - "127.0.0.1:5001:5001"
+
+  nebliod:
+
+    image: neblioteam/nebliod
+
+    container_name: neblio_host_latest
+
+    volumes:
+
+      - $HOME/neblio-data:/root/.neblio
+
+    ports:
+
+      - "6325:6325"
+
+  venftappserver:
+
+    image: deerajdocker/veframework.docker.venftappserver
+
+    container_name: venftappserver_host_latest    
+
+    ports:      
+
+      - "0.0.0.0:8090:8090"
+
+
+
+      
+
+      
+
+
+      
