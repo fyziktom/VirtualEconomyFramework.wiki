@@ -105,8 +105,15 @@ services:
 
       - "0.0.0.0:8090:8090"
 
+### Execute Docker Compose on Ubuntu
+***
+To run the docker compose file, go to the folder where docker-compose.yml is available and execute the following command.
 
+`sudo docker-compose up`
 
+To stop the containers, go to the folder where docker-compose.yml is available and execute the following command.
+
+`sudo docker-compose down`
       
 
       
