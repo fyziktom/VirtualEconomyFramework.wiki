@@ -20,7 +20,7 @@ Learn how to use VEFramework and how it can help you to solve your business need
 1. [Dockerize VENFT server](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Dockerizing-VENFT-APP-Server)
 2. [Dockerize Neblio blockchain](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Dockerizing-Nebliod)
 3. [Dockerize IPFS](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Dockerizing-IPFS)
-4. [Use docker-compose to run and connect VENFT server, Neblio and IPFS](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Docker-Compose---VENFTAPP-Server,-Nebliod,-IPFS-Node)
+4. [Use docker-compose to run and connect VENFT server, Neblio and IPFS](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Docker-Compose-VENFTAPP-Server,-Nebliod,-IPFS-Node)
 
 ## Examples
 
