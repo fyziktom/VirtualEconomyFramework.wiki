@@ -17,8 +17,11 @@ services:
   venftserver:
     image: deerajdocker/veframework.docker.venftappserver
     container_name: venftappserver_host_latest    
+    depends_on:
+      - ipfs
+      - nebliod
     ports:      
-      - "8090:8090"
+      - "8090:80"
 ```
 
 ## Nebliod / Neblio Blockchain
