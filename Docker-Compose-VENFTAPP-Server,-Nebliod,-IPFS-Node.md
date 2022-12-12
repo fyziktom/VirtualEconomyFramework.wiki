@@ -2,6 +2,15 @@
 2. Add services below 👇 to your `docker-compose.yml` file
 3. Run `docker-compose up` to run the services or `docker-compose stop` to stop it
 
+```yml
+# docker-compose.yml
+
+version: '3.3'
+services:
+
+# Continue 👇
+```
+
 ## VENFT server
 
 ```yml
@@ -32,19 +41,17 @@
 - `docker pull ipfs/go-ipfs`
 
 ```yml
-version: '3.3'
-services:
   ipfs:
     image: ipfs/go-ipfs:latest
     container_name: ipfs_host_latest
-  volumes:
-    - ./home/ipfs/data:/data/ipfs
-    - ./home/ipfs/staging:/export
-  ports:
-    - "4001:4001"
-    - "127.0.0.1:8080:8080"
-    - "127.0.0.1:8081:8081"
-    - "127.0.0.1:5001:5001"
+    volumes:
+      - ./home/ipfs/data:/data/ipfs
+      - ./home/ipfs/staging:/export
+    ports:
+      - "4001:4001"
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8081:8081"
+      - "127.0.0.1:5001:5001"
 ```
 
       
