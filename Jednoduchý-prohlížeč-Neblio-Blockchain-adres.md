@@ -1,16 +1,16 @@
-Tento článek ukazuje, jak vytvořit jednoduchý prohlížeč blockchainových transakcí, které spadají k určité adrese. Zde je použit Neblio Blockchain jako 1.vrstva. 
+Tento článek ukazuje, jak vytvořit jednoduchý prohlížeč blockchainových transakcí, které spadají k určité adrese. V příkladu je použit Neblio Blockchain jako 1.vrstva.
 
 ![VENeblioExplorer screen](https://ve-framework.com/ipfs/QmRj4yVvJTDXQGENnW3s54JEgcycJpyoz25R6yYk4bmGbX)
 
-Tato aplikace je Blazor WebAssembly. Já ji pojmenoval VENeblioExplorerWASM. Postup jak vytvořit projekt a přidat do něj potřebné reference [je zde](https://github.com/fyziktom/VirtualEconomyFramework/tree/main/VirtualEconomyFramework/VEBlazor). 
+Tato aplikace je Blazor WebAssembly. Pojmenovali jsme ji `VENeblioExplorerWASM`. Postup, jak vytvořit projekt a přidat do něj potřebné reference se nachází ve [VEBlazor komponentě](https://github.com/fyziktom/VirtualEconomyFramework/tree/main/VirtualEconomyFramework/VEBlazor). 
 
-Postup nebude potřeba celý, protože pro jednoduchý prohlížeč bude stačit nyní jen jedna stránka Index.razor. Ostatní je možné smazat. Stejně jako menu. 
-Aby se nezobrazil defaultní layout aplikace peněženky (například tak jak vypadá nová VENFT app), je potřeba si vybrat v App.razor původní MainLayout.razor. Protože díky Importům balíčků VEBlazoru existují dva MainLayouty, je potřeba připsat správný namespace originálního layoutu. V případě mého jména projektu VENeblioExplorerWASM to bude: 
+Postup nebude potřeba celý, protože pro jednoduchý prohlížeč bude stačit jen jedna stránka `Index.razor`. Ostatní je možné smazat, stejně jako menu. 
+Aby se nezobrazil defaultní layout aplikace peněženky (například tak, jak vypadá nová VENFT app), je potřeba si v `App.razor` vybrat původní `MainLayout.razor`. Protože díky importům balíčků VEBlazoru existují dva MainLayouty, je potřeba připsat správný namespace originálního layoutu. V tomto případě to bude: 
 
 ```csharp
 VENeblioExplorerWASM.Shared.MainLayout
 ```
-Celé App.razor této aplikace bude vypadat následovně:
+Celé `App.razor` aplikace pak bude vypadat následovně:
 
 ```csharp
 @using VEDriversLite
@@ -96,9 +96,9 @@ Celé App.razor této aplikace bude vypadat následovně:
 }
 ```
 
-Důležitou změnou oproti balíčkům < 0.3.3 je přidání Storage Driveru. Ten umožňuje nyní práci s více IPFS najednou. Má i základní driver pro filesystem, ale to je zatím jen alfa a není integrovaná v API. Postupně bude sjednocovat přístup k souborům, jejich klonování, apod. V tomto příkladu se odkazuje na instanci IPFS na doméně ve-framework.com.
+Důležitou změnou oproti balíčkům < `0.3.3` je přidání Storage Driveru. Ten umožňuje práci s více IPFS najednou a má i základní driver pro filesystem (zatím není integrovaná v API). Postupně bude sjednocovat přístup k souborům, jejich klonování, apod. V tomto příkladu se odkazuje na instanci IPFS na doméně ve-framework.com.
 
-V tomto příkladu jsem dal všechny části jen do Index.razor. Ten vypadá následovně:
+V tomto příkladu jsou všechny části jen v `Index.razor`. Soubor vypadá následovně:
 
 ```csharp
 @using VEFramework.VEBlazor.Components.Account
@@ -254,10 +254,10 @@ V tomto příkladu jsem dal všechny části jen do Index.razor. Ten vypadá ná
     }
 }
 ```
-Aplikace je celkem jednoduchá. Uživatel jen zadá Neblio adresu a stiskne tlačítko. Poté se adresa načte do Account (jen pro čtení, protože nevíme privátní klíč) a po dokončení načtení se zobrazí seznam transakcí. [Online demo je zde](https://explorer.ve-nft.com/). Pro test si můžete zkusit vyhledat tuto adresu: Nh7712QcTBT49NA7f9sB3WqX5WjbGLUmo8
+Aplikace je jednoduchá - uživatel zadá Neblio adresu a stiskne tlačítko. Poté se adresa načte do `Account` (jen pro čtení, protože neznáme privátní klíč) a po dokončení načtení se zobrazí seznam transakcí. Vyzkoušejte si [online demo](https://explorer.ve-nft.com/). Můžete si zkusit vyhledat adresu `Nh7712QcTBT49NA7f9sB3WqX5WjbGLUmo8`
 
 
-Pro zadání Neblio adresy je možné použít komponentu NeblioAddressInput. Ta totiž provede validaci adresy jestli se jedná skutečně o platnou Neblio adresu.
+Pro zadání Neblio adresy je možné použít komponentu `NeblioAddressInput`. Ta provede validaci adresy, zda se skutečně jedná o platnou Neblio adresu.
 
 ```csharp
 <Row Margin="Margin.Is2.FromTop" Width="Width.Is100" Flex="Flex.JustifyContent.Center">
@@ -266,9 +266,9 @@ Pro zadání Neblio adresy je možné použít komponentu NeblioAddressInput. Ta
     </Column>
 </Row>
 ```
-Hodnota je napojená na proměnou NewTabAddress.
+Hodnota je napojena na proměnou `NewTabAddress`.
 
-Po kliknutí na tlačítko se spustí načítání. Nejpodstatnější část je tato:
+Po kliknutí na tlačítko se spustí načítání. Nejdůležitější část je tato:
 
 ```csharp
    Account = new NeblioAccount();
@@ -288,6 +288,6 @@ Po kliknutí na tlačítko se spustí načítání. Nejpodstatnější část je
    Account.FirsLoadingStatus -= FirstLoadingStatusHandler;
 
 ```
-Tato část vyčistí objekt Account (i sdílený v AppData.Account) a poté načte zadanou adresu funkcí LoadAccountWithDummyKey. Ta si prvně vytvoří nějaký dummy privátní klíč (jen pro správný náběh některých funkcí, ale nejde s nim podepisovat transakce hledané adresy). Poté si načte data zadané adresy. Jedná se o všechny transakce + pokud je poslední parametr "false", tak i všechna NFT. Pokud je poslední parametr "true", tak se NFT nenačtou (nicméně jejich transakce ano, jen se nezpracují do formy instance driveru daného NFT).
+Ta vyčistí objekt `Account` (i sdílený `AppData.Account`) a načte zadanou adresu pomocí funkce `LoadAccountWithDummyKey`. Ta si nejdřív vytvoří dummy privátní klíč (jen pro správný běh některých funkcí, ale není možné s nim podepisovat transakce hledané adresy). Poté si načte data zadané adresy. Pokud je poslední parametr `false`, tak i všechna NFT a pokud `true`, tak se NFT nenačtou (jejich transakce však ano, jen se nezpracují do formy instance driveru daného NFT).
 
-Kolem načítací funkce je nastavení handlování eventu procesu prvního načítání adresy. To je užitečné, protože načítání někdy celkem trvá.
+Kolem funkce načítání je nastavení handlování eventu procesu prvního načítání adresy. To je užitečné, protože načítání občas trvá.
