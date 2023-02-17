@@ -1,4 +1,4 @@
-Knihovna VEDriversLite.EntitiesBlocks obsahuje obecné jádro, které umí počítat s časově ohraničenými bloky vyjadřujícími určitou hodnotu. První fáze vývoje knihovny je trochu více zaměřená na výpočty distribuce energií, nicméně základní model jako takový je obecný. Knihovnu lze použít například i pro plánovnání cashflow, časů projektu či jeho nákladů, distribuci vzduchu, vody či dat, apod. 
+Knihovna [`VEDriversLite.EntitiesBlocks`](https://github.com/fyziktom/VirtualEconomyFramework/tree/main/VirtualEconomyFramework/VEDriversLite.EntitiesBlocks) obsahuje obecné jádro, které umí počítat s časově ohraničenými bloky vyjadřujícími určitou hodnotu. První fáze vývoje knihovny je více zaměřena na výpočty distribuce energií, nicméně základní model jako takový je obecný. Knihovnu lze použít například pro plánovnání cashflow, zaznamenávání časů na projektu či jeho nákladů, distribuci vzduchu, vody, dat, apod. 
 
 Základní objekty v knihovně a jejich vazby jsou následující:
 
@@ -77,11 +77,11 @@ classDiagram
     }
 ```
 
-Diaram je zjednodušený. Neobsahuje všechny třídy a také třídy PVE Simulátoru a Battery storage budou vysvětleny v samostatném článku.
+Diagram je zjednodušený a neobsahuje všechny třídy.
 
-V diagramu je již vidět, že knihovna pracuje se stromem entit. Každá entita může obsahovat dceřiné entity. Strom je možné větvit libovolně. Knihovna obsahuje i funkce pro zpětné dohledání struktury stromu (více bude uvedeno v jiných článcích). Každá entita může obsahovat bloky a simulátory. Bloky jsou jasně časově a hodnotou definované úseky "hodnoty" (v příkladech je to kWh). Simulátory dokážou vygenerovat hodnotu pro daný start-end datum/čas na request. 
+V diagramu je vidět, že knihovna pracuje se stromem entit. Každá entita může obsahovat dceřiné entity. Strom je možné jakkoli větvit. Knihovna obsahuje i funkce pro zpětné dohledání struktury stromu (o tom více v dalších článcích). Každá entita může obsahovat bloky a simulátory. Bloky jsou jasně časově a hodnotou definované úseky "hodnoty" (např. kWh). Simulátory dokážou vygenerovat hodnotu pro daný start-end datum/čas na request. 
 
-IEntity je interface a nemůžu vytvořit jeho instanci. Pro to slouží buď BaseEntity (implementace abstraktní třídy CommonEntity) a nebo ideálně specifičnější "Source" nebo "Consumer". To jsou nádstavbové interfacy pro vytváření různých druhů zdrojů nebo spotřebičů ve stromě. Pro vytvoření Source nebo Consumer existují konkrétní Factory. Jejich použití je vidět v následujícím kódu:
+`IEntity` je interface, díky čemuž nelze vytvořit jeho instanci. K tomu slouží buď `BaseEntity` (implementace abstraktní třídy `CommonEntity`) a nebo specifičtější `Source` nebo `Consumer`. To jsou nadstavbové interfacy pro vytváření různých druhů zdrojů nebo spotřebičů ve stromě. Pro vytvoření `Source` nebo `Consumer` existují konkrétní factories. Jejich použití je vidět v následujícím kódu:
 
 ```csharp
 
@@ -118,9 +118,9 @@ IEntity je interface a nemůžu vytvořit jeho instanci. Pro to slouží buď Ba
 
 ```
 
-V příkladu je vidět také přidání entity do "eGrid" objektu. Tento objekt je typu [IEntitiesHandler](https://github.com/fyziktom/VirtualEconomyFramework/blob/main/VirtualEconomyFramework/VEDriversLite.EntitiesBlocks/Handlers/IEntitiesHandler.cs). 
+V příkladu je také vidět přidání entity do `eGrid` objektu. Tento objekt je typu [IEntitiesHandler](https://github.com/fyziktom/VirtualEconomyFramework/blob/main/VirtualEconomyFramework/VEDriversLite.EntitiesBlocks/Handlers/IEntitiesHandler.cs). 
 
-Všechny výše uvedené IEntity by ideálně měli spadnout pod nějakou společnou entitu či skupinu entit. Zde je vidět přidání vytvořených entit do společné DeviceGroup:
+Všechny výše uvedené `IEntity` by ideálně měli spadnout pod nějakou společnou entitu či skupinu entit. Zde je vidět přidání vytvořených entit do společné `DeviceGroup`:
 
 ```csharp
  id = Guid.NewGuid().ToString();
@@ -155,7 +155,7 @@ Všechny výše uvedené IEntity by ideálně měli spadnout pod nějakou spole�
 
 Celý příklad vygenerování testovací sítě je možné najít v rámci testů v [tomto helperu](https://github.com/fyziktom/VirtualEconomyFramework/blob/a334ab84e05c80430347447f8f36c678316d1544/VirtualEconomyFramework/VEFrameworkUnitTest/Energy/EnergyBlocksTestHelpers.cs#L31).
 
-Už jedna entita může tvořit celou síť, nicméně je vhodné si udělat strukturu. Pokud již je vše ready, je možné přidat do entity bloky a nebo simulátor. Přidání bloků je vidět v [tomto testu](https://github.com/fyziktom/VirtualEconomyFramework/blob/a334ab84e05c80430347447f8f36c678316d1544/VirtualEconomyFramework/VEFrameworkUnitTest/BlockEntities/EntitiesHandlerTests.cs#L56). Postup je jednoduchý:
+I jedna entita může tvořit celou síť, nicméně je vhodné si udělat strukturu. Pokud je vše připravené, je možné přidat do entity bloky a nebo simulátor. Přidání bloků je vidět v [tomto testu](https://github.com/fyziktom/VirtualEconomyFramework/blob/a334ab84e05c80430347447f8f36c678316d1544/VirtualEconomyFramework/VEFrameworkUnitTest/BlockEntities/EntitiesHandlerTests.cs#L56). Postup je jednoduchý:
 
 ```csharp
 var Block = new BaseBlock();
@@ -202,14 +202,14 @@ Ve vizuální podobě vypadají bloky vložené do entity následovně:
 
 ![bloky v jedné entitě](https://ve-framework.com/ipfs/QmZ9euMom9PP2beRtFFUxBGzhrht6SbzCL1K6ydAKXefNS)
 
-Pokud je vybrána entita, která má více dceřinných entit, tak pak vypadá zobrazení všech bloků v entitě+subentitách takto:
+Pokud je vybrána entita, která má více dceřinných entit, tak zobrazení všech bloků v entitě a subentitách vypadá takto:
 
 ![bloky sítě entit](https://ve-framework.com/ipfs/QmZTNDdqqCW1Z3c8bUgZjKGsuXevfaAaCUkD8qjZLrNqN9)
 
 _Poznámka: Tyto vizuální komponenty jsou součástí knihovny [VEFramework.VEBlazor.EntitiesBlocks](https://github.com/fyziktom/VirtualEconomyFramework/tree/main/VirtualEconomyFramework/VEFramework.VEBlazor.EntitiesBlocks)._
 
 
-Jakmile jsou bloky v entitě, můžu se zeptat entity na přepočet spotřeby v rámci určitého časového úseku. Při volání funkce GetConsumptionOfEntity lze nastavit i formát bloků, které budou reprezentovat data po přepočtu. To znamená, že i když mám v entitě, jeden blok o délce x dní, lze získat jako výsledek zpět seznam bloků, kdy každý má 1h timeframe. Příkladem je toto volání:
+Jakmile jsou bloky v entitě, je možné se entity zeptat na přepočet spotřeby v rámci určitého časového úseku. Při volání funkce `GetConsumptionOfEntity` lze nastavit i formát bloků, které budou reprezentovat data po přepočtu. To znamená, že i když je v entitě jeden blok o délce x dní, lze získat jako výsledek seznam bloků, kdy každý má 1h timeframe. Příkladem je toto volání:
 
 ```csharp
 var device = eGrid.GetEntity(egth.devicegroup, EntityType.Consumer);
@@ -227,7 +227,7 @@ if (device != null)
 }
 ```
 
-Pokud potřebuji získat ještě hodnoty jen v rámci určitého okna (například pro každý den spotřebu jen mezi 7:00am a 6:00pm, tak lze použít funkci GetConsumptionOfEntityWithWindow. Tímto lze například získat spotřebu v rámci denního a nočního tarifu.
+Pokud je potřeba získat hodnoty jen v rámci určitého okna (například pro každý den spotřebu mezi 7:00am a 6:00pm, tak lze použít funkci `GetConsumptionOfEntityWithWindow`. Tímto lze například získat spotřebu v rámci denního a nočního tarifu.
 Tento usecase je ukázán v [tomto testu](https://github.com/fyziktom/VirtualEconomyFramework/blob/a334ab84e05c80430347447f8f36c678316d1544/VirtualEconomyFramework/VEFrameworkUnitTest/BlockEntities/EntitiesHandlerTests.cs#L199).
 
 ```csharp
@@ -266,4 +266,4 @@ if (devicegroup != null)
 }
 ```
 
-Kombinací, jak tyto (a různé další) funkce knihovny použít dohromady je mnoho. Knihovna je dosti flexibilní. Více příkladů a funkcí bude popsaných v dalších článcích.
+Kombinací, jak tyto (a různé další) funkce knihovny použít dohromady je mnoho. Knihovna je dost flexibilní. Více příkladů a funkcí bude popsáno v dalších článcích.
