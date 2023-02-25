@@ -6,6 +6,7 @@ Learn how to use VEFramework and how it can help you to solve your business need
 
 1. [Get started with VEDriversLite](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Getting-Started-With-VEDriversLite)
 2. [Read about the architecture and transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/VE-Framework---Architecture-&-Transactions)
+3. [Create simple Blazor WASM App for browsing Blockchain Address Transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Jednoduch%C3%BD-prohl%C3%AD%C5%BEe%C4%8D-Neblio-Blockchain-adres)
 
 ## How to start building
 
