@@ -169,6 +169,9 @@ var tree = eGrid.GetTree(networkId);
 TreeViewHelpers.PrintTree(tree, "\n", false);
 ```
 
+![Entity Tree](https://ve-framework.com/ipfs/QmVeHyWkYLfoabuTqnUJnFA3RtwLLryodPR8uyeGJ7hKU5)
+
+
 V tuto chvíli je již možné si získat bilanci sítě pro specifikovaný časový rozsah a timeframe (viz konstanty na začátku programu):
 
 ```csharp
@@ -183,7 +186,11 @@ var bilance = eGrid.GetConsumptionOfEntity(networkId,
                                            new List<BlockType>() { BlockType.Simulated });
 ```
 
-V tomto kroku je získána celá bilance, tedy vytvořené i spotřebované bloky. V případě zájmu o samostatné složky lze zadat specifické ```BlockDirection```:
+V tomto kroku je získána celá bilance, tedy vytvořené i spotřebované bloky. Díky tomu, že je parametr funkce ```takeConsumptionAsInvert``` nastaven na ```true```, je funkci řečeno, že spotřebu má vynásobit "-1", aby se automaticky odečetla od spotřeby. V případě nadprodukce energie tedy dostanu v bloku kladné číslo a vpřípadě nadspotřeby dostanu záporné číslo. Příklad je následující výpis simulace jednoho dne:
+
+![Výpis jednoho dne energo bilance hotelu](https://ve-framework.com/ipfs/QmPUo6L8wtK8Q9y3Ub2jDrxnWEF76nS1QgYpL92m2RfCbx).
+
+V případě zájmu o samostatné složky lze zadat specifické ```BlockDirection```:
 
 ```csharp
 // calculate consumption in specific range
@@ -230,7 +237,34 @@ var consumptionOfLaundry = eGrid.GetConsumptionOfEntity(laundryId,
 await DrawBlocks("Consumption Of Laundry", consumptionOfLaundry, start, start.AddDays(daysOfSimulation));
 ```
 
-Po získání všech potřebných dat lze sestavit dokument s výstupem dat:
+Výpis výpočtu denní spotřeby z této entity vypadá následovně:
+
+![Denní spotřeba prádelny](https://ve-framework.com/ipfs/QmcWC86LCiSsFJuTavtxgN3psKso8DVWyvVKLH6Zs8SZbP)
+
+Jak je vidět na hodnotách, tak prádelna funguje jen v pracovní dobu a to ještě až poté co hosté opustí pokoje. Základní profil prádelny byl definován spolu s jejím simulátorem. Celkem se skládá ze dvou profilů:
+
+```csharp
+double[] washingMachine = new double[24]
+            {
+                0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+             //  00,  01,  02,  03,  04,  05, 06,  07,  08,  09,  10,  11,  12,  13,  14,  15,  16,  17,  18,  19,  20,  21,  22,  23 
+            };
+
+double[] dryer = new double[24]
+{
+                0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.6, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+    //  00,  01,  02,  03,  04,  05, 06,  07,  08,  09,  10,  11,  12,  13,  14,  15,  16,  17,  18,  19,  20,  21,  22,  23 
+};
+
+var washingMachineSimulator = new DeviceSimulator(washingMachine, 1 * averageOccupancy, Week.WorkDays);
+_ = laundryEnt.AddSimulator(washingMachineSimulator);
+var dryerSimulator = new DeviceSimulator(dryer, 1 * averageOccupancy, Week.WorkDays);
+_ = laundryEnt.AddSimulator(dryerSimulator);
+```
+
+Tímto způsobem si lze definovat i simulátory pro osvětlení, podobně je v demu přidaná pumpa pro bazén, apod. 
+
+Po získání všech potřebných dat lze sestavit dokument s výstupem dat pro dodatečnou analýzu:
 
 ```csharp
 var header = "Date\t" +
