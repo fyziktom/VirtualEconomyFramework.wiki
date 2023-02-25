@@ -4,9 +4,8 @@ Learn how to use VEFramework and how it can help you to solve your business need
 
 ## How to get started
 
-1. [Create basic app with VEDrivers](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Basic-Console-App-with-VEDrivers)
-2. [Get started with VEDriversLite](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Getting-Started-With-VEDriversLite)
-3. [Read about the architecture and transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/VE-Framework---Architecture-&-Transactions)
+1. [Get started with VEDriversLite](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Getting-Started-With-VEDriversLite)
+2. [Read about the architecture and transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/VE-Framework---Architecture-&-Transactions)
 
 ## How to start building
 
@@ -28,6 +27,7 @@ Learn how to use VEFramework and how it can help you to solve your business need
 2. [Create a new wallet and account](https://github.com/fyziktom/VirtualEconomyFramework/wiki/VEconomy---Creating-Wallet-and-Accounts)
 3. [Mint NFTs with VEconomy](https://github.com/fyziktom/VirtualEconomyFramework/wiki/NFTs-in-VEconomy-app)
 4. [Read about signatures and verification of messages with NBitcoin library](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Signature-and-verification-of-messages-with-NBitcoin-library)
+5. [Create basic app with VEDrivers](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Basic-Console-App-with-VEDrivers)
 
 ## How to contribute
 
