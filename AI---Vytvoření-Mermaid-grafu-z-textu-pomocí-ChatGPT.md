@@ -33,7 +33,9 @@ Nyní v aplikaci není UI pro jednodušší update NFT (nicméně bude brzo dopl
 
 Řekněme tedy, že kvality manažer nyní vzal dané NFT a dopíše k němu text ve stylu:
 
-"komponentě pro náš produkt, který má problém s porozitou. Jedná se o kus: ProductFinished_VolvoZamek-P@02-05-2022T14_35_01_284. Tento produkt asi neprošel správně procesem lití. Jedná se o kovovou komponentu, která je litá, takže tam můžou vznikat bublinky (voidy). Je to vidět na přiložených snímcích v tomto NFT. Bylo by vhodné přidat Mermaid sekvenční graf pro toto: "je potřeba aby šéf směny odeslal 100 posledních kusů od výše uvedeného kusu k analýze na CT pracoviště. CT pracoviště provede snímek každého kusu a vyhodnotí procentuální množství kusů. Manažer kvality následně připraví report pro vedení společnosti, které po obdržení podkladů rozhodne o investici do pořízení dodatečné kontroly."
+```
+Komponentě pro náš produkt, který má problém s porozitou. Jedná se o kus: ProductFinished_VolvoZamek-P@02-05-2022T14_35_01_284. Tento produkt asi neprošel správně procesem lití. Jedná se o kovovou komponentu, která je litá, takže tam můžou vznikat bublinky (voidy). Je to vidět na přiložených snímcích v tomto NFT. Bylo by vhodné přidat Mermaid sekvenční graf pro toto: "je potřeba aby šéf směny odeslal 100 posledních kusů od výše uvedeného kusu k analýze na CT pracoviště. CT pracoviště provede snímek každého kusu a vyhodnotí procentuální množství kusů. Manažer kvality následně připraví report pro vedení společnosti, které po obdržení podkladů rozhodne o investici do pořízení dodatečné kontroly.
+```
 
 Tento text se vepíše do parametru ```NFT.Text```. Ten poté používá ```VirtualAssistant``` se svou novou funkcí: [GetMermaidFromText](https://github.com/fyziktom/VirtualEconomyFramework/blob/f608a4f342d63246d6654939d9510fbbfe3d7da3/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs#L464). Test této funkce je k dispozici [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/f608a4f342d63246d6654939d9510fbbfe3d7da3/VirtualEconomyFramework/TestVEDriversLite/AITests.cs#L93).
 
