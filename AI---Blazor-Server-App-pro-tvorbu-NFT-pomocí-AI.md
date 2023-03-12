@@ -2,7 +2,7 @@ V tomto článku popíšu jak vytvořit jednoduchý server, který pomůže vytv
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224564651-ac7879ee-87dc-476e-96de-c2363ca46162.png)
 
-Aplikace, která bude zde popsána má jednoduchý úkol. Prvně ChatGPT pomůže vytvořit text pro uživatele na základě ním zadané základní myšlenky, následně podle textu vytvoří název, tagy a popis. Poté další DALL-E-2 AI modul vytvoří 4 návrhy obrázků, které uživatel ohodnotí a nakonec vymintuje NFT. Ideální je, aby uživatel provedl i korekturu textu či jinak doplnil/upravil informace. Při mintování se totiž uloží i originální návrhy od AI, takže ta se pak může jednoduše z datasetu učit. Vymintování NFT probíhá na straně serveru, takže je z pohledu uživatele bezproblému.
+Aplikace, která zde bude popsána má jednoduchý úkol. Prvně ChatGPT pomůže vytvořit text pro uživatele na základě ním zadané základní myšlenky, následně podle textu vytvoří název, tagy a popis. Poté další DALL-E-2 AI modul vytvoří 4 návrhy obrázků, které uživatel ohodnotí a nakonec vymintuje NFT. Ideální je, aby uživatel provedl i korekturu textu či jinak doplnil/upravil informace. Při mintování se totiž uloží i originální návrhy od AI, takže ta se pak může jednoduše z datasetu učit. Vymintování NFT probíhá na straně serveru, takže je z pohledu uživatele bez problému.
 
 ### Aplikace
 
@@ -146,7 +146,7 @@ Protože se jedná o typ ```ConcurrentDictionary```, tak je tím trochu zajišt�
 
 #### Přidání Swagger OpenAPI
 
-Co se týká kontroleru API, tak poslední co stojí za zmínku je přidání Swagger API balíčku:
+Co se týká kontroleru API, tak poslední, co stojí za zmínku, je přidání Swagger API balíčku:
 
 ```
 dotnet add package Swashbuckle.AspNetCore--version 6.5.0
@@ -171,7 +171,7 @@ app.UseSwaggerUI(c =>
 });
 ```
 
-Poté je možné mít k dispozici testovací stránku na volání api příkazů:
+Poté je možné mít k dispozici testovací stránku na volání API příkazů:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224565497-7e42e850-c2c4-41be-bcdf-d0397018cebb.png)
 
@@ -201,7 +201,7 @@ V [App.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-autom
 
 ### Stránky
 
-Hlavní logika aplikace je v tuto chvíli v hlavních dvou stránkcách:
+Hlavní logika aplikace je v tuto chvíli v hlavních dvou stránkách:
 
 - [Index.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Pages/Index.razor)
 - [Search.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Pages/Search.razor)
@@ -230,13 +230,13 @@ public class AdditionalInfo
 
 Tento objekt se posílá na API při požadavku na mintování, tak jak bylo popsáno výše.
 
-Na hlavní stránce je možné ještě vyplnit Neblio Blockchain adresu, kam si může uživatel nechat poslat NFT. Logika je taková, že pokud nevyplní nic, tak se NFT vymintuje na Main adrese a pokud nějakou vyplní, tak se pošle na tu kterou vyplní.
+Na hlavní stránce je možné ještě vyplnit Neblio Blockchain adresu, kam si může uživatel nechat poslat NFT. Logika je taková, že pokud nevyplní nic, tak se NFT vymintuje na Main adrese a pokud nějakou vyplní, tak se pošle na tu, kterou vyplní.
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224565034-3a185cd7-c0b7-4a2b-8bc8-fa519f51703e.png)
 
 Validace Neblio adresy probíhá automaticky díky využití komponenty [NeblioAddressInput.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/main/VirtualEconomyFramework/VEBlazor/Components/Account/NeblioAddressInput.razor) z VEBlazor.
 
-Po vymintování uživatel na stránce vidí odkaz na transakci v Neblio Blockchain Exploreru (tam to trvá tak 30-60s než se transakce zobrazí) a nebo pomocí Search stránky ji může najít v podstatě okamžitě a touto formou i sdílet. Proto slouží tlačítko na kopírování odkazu pro sdílení:
+Po vymintování uživatel na stránce vidí odkaz na transakci v Neblio Blockchain Exploreru (tam to trvá tak 30-60s než se transakce zobrazí) anebo pomocí Search stránky ji může najít v podstatě okamžitě a touto formou i sdílet. Proto slouží tlačítko na kopírování odkazu pro sdílení:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224565374-84390c1c-face-40ea-8758-581975cf2f47.png)
 
@@ -248,11 +248,11 @@ Druhá stránka (Search) je ještě jednodušší. Slouží k načtení obsahu N
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224564274-a7a3059d-20a3-49cd-93a4-b75e1363b6bd.png)
 
-Nebo Url:
+nebo Url:
 
 [https://mintfreeforai.azurewebsites.net//search?txid=3145acb39b196f9831983ba6f0609a52696595de354d47a82415cbf7093e9976](https://mintfreeforai.azurewebsites.net//search?txid=3145acb39b196f9831983ba6f0609a52696595de354d47a82415cbf7093e9976)
 
-Kde parametr txid je Id NFT Transakce. V kódu se získává automaticky díky Blazoru. Stačí jen parametr opatřit doplňujícím atributem:
+kde parametr txid je Id NFT Transakce. V kódu se získává automaticky díky Blazoru. Stačí jen parametr opatřit doplňujícím atributem:
 
 ```csharp
 [Parameter]
@@ -306,7 +306,7 @@ if (it != null)
 }
 ```
 
-Zde se spoléhá na to, že je v galerii DataItems jen jedna JSON položka. Jinak by tento algoritmus vzal vždy jen tu na kterou narazí první a kdyby to náhodou nebyla JSON položka obsahující objekt ```AdditionalInfo```, tak by nepokračoval dál.
+Zde se spoléhá na to, že je v galerii DataItems jen jedna JSON položka. Jinak by tento algoritmus vzal vždy jen tu, na kterou narazí jako první, a kdyby to náhodou nebyla JSON položka obsahující objekt ```AdditionalInfo```, tak by nepokračoval dál.
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224565424-ea8f6117-6986-40a7-abd9-f3b6a7d11a12.png)
 
