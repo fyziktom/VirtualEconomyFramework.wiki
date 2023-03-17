@@ -24,11 +24,10 @@ Learn how to use VEFramework and how it can help you to solve your business need
 
 ## Examples
 
-1. [Install VEconomy app](https://github.com/fyziktom/VirtualEconomyFramework/wiki/VEconomy---Installation)
-2. [Create a new wallet and account](https://github.com/fyziktom/VirtualEconomyFramework/wiki/VEconomy---Creating-Wallet-and-Accounts)
-3. [Mint NFTs with VEconomy](https://github.com/fyziktom/VirtualEconomyFramework/wiki/NFTs-in-VEconomy-app)
-4. [Read about signatures and verification of messages with NBitcoin library](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Signature-and-verification-of-messages-with-NBitcoin-library)
-5. [Create basic app with VEDrivers](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Basic-Console-App-with-VEDrivers)
+1. [Create NFT content with OpenAI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI)
+2. [Automatic analysis of XrayImage NFTs with IBM Watson AI Assistant](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Automatick%C3%A1-anal%C3%BDza-RTG-NFT-pomoc%C3%AD-IBM-Watson-Assistant-AI)
+3. [Read about signatures and verification of messages with NBitcoin library](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Signature-and-verification-of-messages-with-NBitcoin-library)
+4. [Integration of OpenAI into VENFT App](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Z%C3%A1kladn%C3%AD-integrace-AI-do-VENFT-App)
 
 ## How to contribute
 
