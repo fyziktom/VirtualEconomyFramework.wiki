@@ -4,7 +4,7 @@ V době psaní článku jsou dané funkce ve větvi [172-automatic-nft-descripti
 
 Co se týče generování obecně, je pro tento účel potřeba využít pokročilou AI, jako je například ChatGPT od OpenAI. Pro API OpenAI již existuje několik wrapperů. V tuto chvíli byl do VEF integrován balíček [Betalgo](https://github.com/betalgo/openai). Jeho jednoduchý wrap mezi byznys logikou a tímto balíčkem zajišťuje třída [VirtualAssistant.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs).
 
-Tento asistent je velmi zjednodušený a obsahuje jen několik zíkladních příkazů. Nejdřív je potřeba získat svůj API klíč od OpenAI. Pokud jej nemáte, je potřeba si vytvořit účet u OpenAI a v nastavení si vygenerovat nový API klíč:
+Tento asistent je velmi zjednodušený a obsahuje jen několik základních příkazů. Nejdřív je potřeba získat svůj API klíč od OpenAI. Pokud jej nemáte, je potřeba si vytvořit účet u OpenAI a v nastavení si vygenerovat nový API klíč:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224035904-dc754d61-2131-4fe0-854c-2309c4ae56d3.png)
 
