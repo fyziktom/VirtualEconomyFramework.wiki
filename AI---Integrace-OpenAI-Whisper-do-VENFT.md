@@ -1,13 +1,13 @@
-V tomto článku je popsáno jak proběhla základní integrace OpenAI Whisper do VENFT. 
+V tomto článku je popsáno, jak proběhla základní integrace OpenAI Whisper do VENFT. 
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/225957874-d3b839d4-ea75-47cc-8041-cb4d4bdea8ba.png)
 
-Pokud nevíte o integraci OpenAI do VEFrameworku, tak doporučuji projít si následující články:
+Pokud jste ještě neslyšeli o integraci OpenAI do VEFrameworku, doporučuji projít si následující články:
 
 - [Tvorba obsahu NFT pomocí AI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI)
 - [Základní integrace AI do VENFT App](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Z%C3%A1kladn%C3%AD-integrace-AI-do-VENFT-App)
 
-Knihovna [Betalgo/OpenAI](https://github.com/betalgo/openai), která je použitá v balíčku VEDriversLite.AI.OpenAI již obsahuje wrap na API příkaz Whisperu. Díky tomu stačilo přidat jen abstrakci tohoto wrapu do třídy [VirtualAssistant.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs). Zde je přidaná funkce:
+Knihovna [Betalgo/OpenAI](https://github.com/betalgo/openai), která je použitá v balíčku VEDriversLite.AI.OpenAI, již obsahuje wrap na API příkaz Whisperu. Díky tomu stačilo přidat jen abstrakci tohoto wrapu do třídy [VirtualAssistant.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs). Zde je přidaná funkce:
 
 ```csharp
 public async Task<(bool, string)> GetTranscriptionOfAudio(byte[] bytes, string fileName = "")
@@ -47,16 +47,16 @@ public async Task<(bool, string)> GetTranscriptionOfAudio(byte[] bytes, string f
 }
 ```
 
-Pokud v zadání není uvedený název souboru, tak se automaticky vytvoří. Tedy při volání není nutné, aby byl vyplněn. Vstupem by měl být audio soubor ve formě pole bajtů. Zatím jsem zkoušel posílat na API jen mp3.
+Pokud v zadání není uvedený název souboru, tak se automaticky vytvoří. Při volání tedy není nutné, aby byl vyplněn. Vstupem by měl být audio soubor ve formě pole bajtů. Zatím jsem zkoušel posílat na API jen mp3.
 
 Ukázka použití této funkce je k dispozici díky integraci do VENFT App. To proběhlo ve dvou krocích:
 
 - Přidání Audio nahrávání
 - Přidání propojení kvůli poslání nahrávky do VirtualAssistant
 
-V rámci [tohoto repozitáře](https://github.com/arvinboggs/AudioRecorder) je návod jak lze v Blazor aplikaci nahrávat zvuk. Na základě tohoto návodu vznikla komponenta [AudioRecorder.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor/Components/Audio/AudioRecorder.razor). Pro správnou funkčnost bylo potřeba přidat i AudioRecorder.js file, který je umístěný [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor/wwwroot/AudioRecorder.js). Je tedy automaticky součástí VEBlazor knihovny. Nicméně pokud jej chci použít v aplikaci, je potřeba jej přidat do ```index.html``` jako je například [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/b60f2ffa886584dea0d8055f15b1eb396dbb4023/VirtualEconomyFramework/VEBlazor.Demo.VENFTApp.Client/wwwroot/index.html#L47).
+Součástí [tohoto repozitáře](https://github.com/arvinboggs/AudioRecorder) je návod, jak lze v Blazor aplikaci nahrávat zvuk. Na základě tohoto návodu vznikla komponenta [AudioRecorder.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor/Components/Audio/AudioRecorder.razor). Pro správnou funkčnost bylo potřeba přidat i AudioRecorder.js file, který je umístěný [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor/wwwroot/AudioRecorder.js). Je tedy automaticky součástí VEBlazor knihovny. Nicméně pokud jej chci použít v aplikaci, je potřeba jej přidat do ```index.html```, jako je tomu například [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/b60f2ffa886584dea0d8055f15b1eb396dbb4023/VirtualEconomyFramework/VEBlazor.Demo.VENFTApp.Client/wwwroot/index.html#L47).
 
-V rámci komponenty nejsou nějaké složité části. Vesměs se volají funkce ze skriptu AudioRecorder.js. Co bylo přidáno jsou eventy:
+Části komponenty nejsou nijak složité. Vesměs se volají funkce ze skriptu AudioRecorder.js. To jediné, co bylo přidáno, jsou eventy:
 
 ```csharp
 [Parameter] public EventCallback<(string, byte[])> OnTranscriptCreated { get; set; }
@@ -66,11 +66,11 @@ V rámci komponenty nejsou nějaké složité části. Vesměs se volají funkce
 
 ```
 
-Jejich pojmenování by mělo být dostatečně popisné. Co může být matoucí je ukldání nahrávky. Nahrávku je možné totiž nechat automaticky uploadnout na IPFS a získat zpět již jen [NFTDataItem](https://github.com/fyziktom/VirtualEconomyFramework/blob/main/VirtualEconomyFramework/VEDriversLite/NFT/Dto/NFTDataItem.cs). Upload zajišťuje [tato funkce](https://github.com/fyziktom/VirtualEconomyFramework/blob/b60f2ffa886584dea0d8055f15b1eb396dbb4023/VirtualEconomyFramework/VEBlazor/Components/Audio/AudioRecorder.razor#L145).
+Jejich pojmenování by mělo být dostatečně popisné. Co může být matoucí, je ukládání nahrávky. Nahrávku je totiž možné nechat automaticky uploadnout na IPFS a získat zpět již jen [NFTDataItem](https://github.com/fyziktom/VirtualEconomyFramework/blob/main/VirtualEconomyFramework/VEDriversLite/NFT/Dto/NFTDataItem.cs). Upload zajišťuje [tato funkce](https://github.com/fyziktom/VirtualEconomyFramework/blob/b60f2ffa886584dea0d8055f15b1eb396dbb4023/VirtualEconomyFramework/VEBlazor/Components/Audio/AudioRecorder.razor#L145).
 
 Transkript/přepis nahrávky do textu se děje ve funkci ```OnAudioUrl```, která je zavolána z js skriptu po obdržení odkazu na nahrávku (odkaz je jen v rámci browser API). V tu chvíli je možné stáhnout nahrávku jako pole bajtů pomocí HttpClient a zažádat AI o přepis:
 
-Jen pro připomenutí HttpClient je injeknutý na začátku komponenty:
+Jen pro připomenutí - HttpClient je injeknutý na začátku komponenty:
 
 ```csharp
 @inject HttpClient http
@@ -121,7 +121,7 @@ Integrace této komponenty proběhla v rámci dvou formulářů, které jsou dos
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/225958352-957f3bcd-ae79-4905-915e-cdd51ca842a5.png)
 
-Přidání komponenty je [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/b60f2ffa886584dea0d8055f15b1eb396dbb4023/VirtualEconomyFramework/VEBlazor/Components/AI/CreateTextByAIButton.razor#L58). Komponenta má několik eventů, jak již bylo napsáno výše a také je vhodné doplnit referenci, aby bylo možné případně zažádat o uložení souboru na IPFS. To je vidět v event handleru pro OnTranscriptCreated:
+Přidání komponenty je [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/b60f2ffa886584dea0d8055f15b1eb396dbb4023/VirtualEconomyFramework/VEBlazor/Components/AI/CreateTextByAIButton.razor#L58). Komponenta má několik eventů (jak již bylo napsáno výše). Je vhodné doplnit referenci, aby bylo možné případně zažádat o uložení souboru na IPFS. To je vidět v event handleru pro OnTranscriptCreated:
 
 ```csharp
 
@@ -141,6 +141,6 @@ async Task OnTranscriptCreatedHandler((string, byte[]) e)
 }
 ```
 
-Již nyní je tato nová funkce k dispozici ve [VENFT App](https://apptest.ve-nft.com/). Pokud máte OpenAI API klíč, takže ji můžete zkusit otestovat.
+Již nyní je tato nová funkce k dispozici ve [VENFT App](https://apptest.ve-nft.com/). Pokud máte OpenAI API klíč, můžete ji zkusit otestovat.
 
 
