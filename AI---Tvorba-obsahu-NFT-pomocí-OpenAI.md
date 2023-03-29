@@ -17,7 +17,7 @@ if (init.Item1)
     await Console.Out.WriteLineAsync("AI Assistant Initialized.");
 ```
 
-Po dokončení tohoto kroku je již možné poslat konkrétní příkazy, jako je například možnost nechat vytvořit přivítací frázi pro uživatele:
+Po dokončení tohoto kroku je již možné poslat konkrétní příkazy, jako je například přivítací fráze pro uživatele:
 
 ```csharp
 var welcome = await assistant.GetWelcome();
