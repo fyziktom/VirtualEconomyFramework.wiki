@@ -1,14 +1,14 @@
-V rámci tohoto článku popíšu, jak vytvořit obsah NFT pomocí OpenAI nástrojů.
+V rámci tohoto článku je popsáno, jak vytvořit obsah NFT pomocí OpenAI nástrojů.
 
 V době psaní článku jsou dané funkce ve větvi [172-automatic-nft-description-by-ai](https://github.com/fyziktom/VirtualEconomyFramework/tree/172-automatic-nft-description-by-ai).
 
- Prvně ke generování obecně. Pro tento účel je potřeba využít nějakou pokročilou AI jakou je například ChatGPT od OpenAI. Pro API OpenAI již existuje několik wrapperů. V tuto chvíli byl do VEF integrován balíček [Betalgo](https://github.com/betalgo/openai). Jeho jednoduchý wrap mezi byznys logikou a tímto balíčkem zajišťuje třída [VirtualAssistant.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs).
+Co se týče generování obecně, je pro tento účel potřeba využít pokročilou AI, jako je například ChatGPT od OpenAI. Pro API OpenAI již existuje několik wrapperů. V tuto chvíli byl do VEF integrován balíček [Betalgo](https://github.com/betalgo/openai). Jeho jednoduchý wrap mezi byznys logikou a tímto balíčkem zajišťuje třída [VirtualAssistant.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs).
 
-Tento asistent je velmi zjednodušený a obsahuje jen několik příkazů. Prvně je potřeba získat svůj API klíč od OpenAI. Pokud jej nemáte, tak je potřeba si vytvořit účet u OpenAI a v nastavení si vytvořit nový API klíč:
+Tento asistent je velmi zjednodušený a obsahuje jen několik zíkladních příkazů. Nejdřív je potřeba získat svůj API klíč od OpenAI. Pokud jej nemáte, je potřeba si vytvořit účet u OpenAI a v nastavení si vygenerovat nový API klíč:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224035904-dc754d61-2131-4fe0-854c-2309c4ae56d3.png)
 
-Pokud již máte klíč, tak je možné vytvořit instanci VirtualAssistant třídy a provést jeho inicializaci.
+Pokud již klíč máte, je možné vytvořit instanci VirtualAssistant třídy a provést jeho inicializaci.
 
 ```csharp
 var assistant = new VirtualAssistant(apiKey);
@@ -17,7 +17,7 @@ if (init.Item1)
     await Console.Out.WriteLineAsync("AI Assistant Initialized.");
 ```
 
-Po tomto kroku je již možné poslat konkrétní příkazy, jako je například možnost nechat vytvořit přivítací frázi pro uživatele:
+Po dokončení tohoto kroku je již možné poslat konkrétní příkazy, jako je například možnost nechat vytvořit přivítací frázi pro uživatele:
 
 ```csharp
 var welcome = await assistant.GetWelcome();
@@ -30,7 +30,7 @@ if (welcome.Item1)
 
 Celý test je možné najít [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/TestVEDriversLite/AITests.cs).
 
-V následujícím příkladu bude ukázáno jak vytvořit NFT Post. K tomu je vhodné vyplnit:
+V následujícím příkladu si ukážeme, jak vytvořit NFT Post. K tomu je vhodné vyplnit:
 
 - Text
 - Název
@@ -38,15 +38,15 @@ V následujícím příkladu bude ukázáno jak vytvořit NFT Post. K tomu je vh
 - Tagy
 - Obrázek
 
-V rámci dema jsou dvě možnosti jak začít. Buď máme již k dispozici základní text a nebo i ten je potřeba nechat vytvořit pomocí AI.
+V rámci dema existují dvě možnosti, jak začít. Buď máme již k dispozici základní text, a nebo je potřeba nechat ho vytvořit pomocí AI.
 
-Pokud už máme text v nějakém souboru, tak je možné si jej načíst pomocí FileHelpers:
+Pokud už máme text v nějakém souboru, je možné si jej načíst pomocí FileHelpers:
 
 ```csharp
 var text = FileHelpers.ReadTextFromFile(fileName);
 ```
 
-Pokud ne, tak se můžeme zeptat ChatGPT následujícím způsobem:
+Pokud ne, můžeme se zeptat ChatGPT následujícím způsobem:
 
 ```csharp
 var storybase = "efektivní spolupráci lidí.";
@@ -54,7 +54,7 @@ var storybase = "efektivní spolupráci lidí.";
 Console.WriteLine("Creating base text...");
 // create random text by ChatGPT
 
-var baseEn = "Create some short article about how people could treat each other better please. Output will be in Markdown.";
+var baseEn = "Create some short article about how people could treat each other better. Output will be in Markdown.";
 var baseCz = "Vytvoř prosím krátký článek o tom, jak by se k sobě lidé mohli chovat lépe. Výstup bude Markdown.";
 if (!string.IsNullOrEmpty(storybase))
 {
@@ -72,7 +72,7 @@ if (story.Item1)
 }
 ```
 
-Tímto jsme získali základní text, který je uložený v proměnné ```text```. Ten můžeme dále použít k vytvoření Názvu, Popisu a tagů NFT:
+Tímto jsme získali základní text, který je uložený v proměnné ```text```. Ten můžeme dále použít k vytvoření názvu, popisu a tagů NFT:
 
 ```csharp
 Console.WriteLine("Creating NFT content...");
@@ -97,7 +97,7 @@ if (responseForNFT.Item1)
 }
 ```
 
-Pokud chceme i nechat vygenerovat obrázek pro NFT, tak je potřeba si prvně inicializovat [StorageDriver](https://www.nuget.org/packages/VEFramework.VEDriversLite.StorageDriver), abychom mohli obrázek uploadnout na IPFS:
+Pokud chceme nechat vygenerovat také obrázek pro NFT, je potřeba si nejdříve inicializovat [StorageDriver](https://www.nuget.org/packages/VEFramework.VEDriversLite.StorageDriver), abychom mohli obrázek uploadnout na IPFS:
 
 ```csharp
 //init the storage driver
@@ -121,7 +121,7 @@ var res = await Storage.AddDriver(new StorageDriverConfigDto()
     }
 });
 ```
-Poté je možné nechat vytvořit obrázek pomocí AI. To se provede tímto příkazem:
+Poté je možné vytvořit obrázek pomocí AI. To se provede tímto příkazem:
 
 ```csharp
 var responseForImage = await assistant.GetImageForText($"Název: {nft.Name}, Popis: {nft.Description}, Tagy: {nft.Tags}");
@@ -188,7 +188,7 @@ nft.ImageLink = link;
 nft.DataItems.Add(item);
 ```
 
-Tím je NFT objekt připravený k mintování. K tomu je potřeba inicializovat účet. Pokud nemáte připravený Backup file z VENFT aplikace, tak si prosím vytvořte adresu v nové [VENFT App](https://apptest.ve-nft.com/). Pokud nemáte k dispozici Neblio a tokeny, můžete požádat o Airdrop na [VENFT About page](https://about.ve-nft.com/#airdrop). Pokud jej máte již k dispozici, tak lze načít účet v kódu následovně:
+Tím je NFT objekt připravený k mintování. K tomu je potřeba inicializovat účet. Pokud nemáte připravený Backup file z VENFT aplikace, vytvořte si adresu v nové [VENFT App](https://apptest.ve-nft.com/). Pokud nemáte k dispozici Neblio a tokeny, můžete požádat o Airdrop na [VENFT About page](https://about.ve-nft.com/#airdrop). Pokud jej již máte k dispozici, tak lze načíst účet v kódu následovně:
 
 ```csharp
 var account = new NeblioAccount();
