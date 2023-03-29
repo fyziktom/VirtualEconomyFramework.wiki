@@ -47,7 +47,7 @@ public async Task<(bool, string)> GetTranscriptionOfAudio(byte[] bytes, string f
 }
 ```
 
-Pokud v zadání není uvedený název souboru, tak se automaticky vytvoří. Při volání tedy není nutné, aby byl vyplněn. Vstupem by měl být audio soubor ve formě pole bajtů. Zatím jsem zkoušel posílat na API jen mp3.
+Pokud v zadání není uvedený název souboru, automaticky se vytvoří. Při volání tedy není nutné, aby byl název vyplněn. Vstupem by měl být audio soubor ve formě pole bajtů. Zatím se vyzkoušelo posílat na API jen mp3.
 
 Ukázka použití této funkce je k dispozici díky integraci do VENFT App. To proběhlo ve dvou krocích:
 
