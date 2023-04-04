@@ -1,14 +1,14 @@
-I když je aktuální verze integrace velmi zjednodušená, tak i přes to jsem se rozhodl napsat tento článek, protože ukazuje jak snadné to je, pokud jde člověku o využití OpenAI pro nějaký konkrétní úkol. V rámci VENFT App se postupně budou funkcionality rozrůstat, takže pak už by to nebylo tak přehledné jako je to ve fázi, kdy píšu tento článek.
+Tento článek vznikl, aby ukázal, jak snadné to je, když jde člověku o využití OpenAI jen pro jeden konkrétní úkol. I když je aktuální verze integrace zatím velmi zjednodušená, stojí za to se tomu věnovat už nyní. V rámci VENFT App se totiž postupně budou funkcionality rozrůstat, což může způsobit menší přehlednost, než jako je tomu ve fázi, kdy píšu tento článek.
 
-V rámci [tohoto článku](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI) bylo popsáno, co jsou základní funkce ```VirtualAssistant.cs``` třídy a jak ji lze použít pro generování obsahu NFT. Tento článek na něj navazuje a ukazuje jak takto základní funkce integrovat do [VEBlazor](https://github.com/fyziktom/VirtualEconomyFramework/tree/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor) knihovny, tedy i do nové [VENFT App](https://apptest.ve-nft.com/).
+V rámci [tohoto článku](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI) bylo popsáno, co jsou základní funkce ```VirtualAssistant.cs``` třídy a jak ji lze použít pro generování obsahu NFT. Článek, který právě čtete, na něj navazuje a ukazuje, jak tyto základní funkce integrovat do [VEBlazor](https://github.com/fyziktom/VirtualEconomyFramework/tree/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor) knihovny, tedy i do nové [VENFT App](https://apptest.ve-nft.com/).
 
-V prvním kroku je potřeba doplnit do projektu VEBlazor referenci na projekt [VEDriversLite.AI.OpenAI](https://github.com/fyziktom/VirtualEconomyFramework/tree/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEDriversLite.AI.OpenAI). 
+V prvním kroku je potřeba doplnit do projektu VEBlazor referenci pro projekt [VEDriversLite.AI.OpenAI](https://github.com/fyziktom/VirtualEconomyFramework/tree/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEDriversLite.AI.OpenAI). 
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224104333-2b518a13-4f29-4843-9aa2-0cd651e9715b.png)
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224104465-bbaa8f51-6c7a-4f23-8419-81213e8f8676.png)
 
-Následně je potřeba přidat do [AppData.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor/Services/AppData.cs) Assistenta a ukládání a načítání klíče.
+Následně je potřeba přidat do [AppData.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor/Services/AppData.cs) Assistenta a ukládání + načítání klíče.
 
 ```csharp
 using VEDriversLite.AI.OpenAI;
@@ -39,7 +39,7 @@ public async Task<bool> InitAssistant(string apikey = "")
 }
 ```
 
-Pokud funkci pro inicializaci nezadám ```apikey```, tak si ho zkusí najít v paměti. Pokud jí ho zadám, tak jej bere jako novou aktualizaci klíče a ten uloží do paměti.
+Pokud funkci pro inicializaci nezadám ```apikey```, tak zkusí tento příkaz najít v paměti. Pokud funkci tento příkaz zadám, bere ho jako novou aktualizaci klíče, který uloží do paměti.
 
 Funkce pro inicializaci je přidaná ve volání [UnlockAccount funkce](https://github.com/fyziktom/VirtualEconomyFramework/blob/0f2fd2a93820add61bac4965a721ee3953a3c7cb/VirtualEconomyFramework/VEBlazor/Services/AppData.cs#L163). 
 
@@ -83,7 +83,7 @@ public async Task<string?> GetAndDecryptOpenAIApiKey()
 }
 ```
 
-Dalším krokem bylo vytvoření komponenty pro nastavení API klíče. Ta je [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor/Components/AI/AISettings.razor). V ní se jen volají jednotlivé výše uvedené funkce. Tedy po startu se zavolá ```GetAndDecryptOpenAIApiKey``` a v případě, kdy uživatel klikne na Save, tak se zavolá funkce pro uložení klíče.
+Dalším krokem bylo vytvoření komponenty pro nastavení API klíče. Ta se nachází [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor/Components/AI/AISettings.razor). V rámci komponenty se volají jednotlivé (výše uvedené) funkce. Po startu se zavolá ```GetAndDecryptOpenAIApiKey``` a v případě, kdy uživatel klikne na Save, se zavolá funkce pro uložení klíče.
 
 Tuto komponentu wrapuje komponenta [AccountSettings.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor/Components/Account/AccountSettings.razor), která je vložená do [AccountSider.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/0f2fd2a93820add61bac4965a721ee3953a3c7cb/VirtualEconomyFramework/VEBlazor/Components/Account/AccountSider.razor#L61).
 
@@ -91,7 +91,7 @@ Tuto komponentu wrapuje komponenta [AccountSettings.razor](https://github.com/fy
 
 Další komponenta slouží k vytvoření základního textu pro NFT. Jedná se o komponentu [CreateTextByAIButton.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor/Components/AI/CreateTextByAIButton.razor).
 
-V rámci této komponenty uživatel vyplní základní text podle kterého se má generovat texto pro ```NFT.Text``` pole. 
+V rámci této komponenty uživatel vyplní základní text, podle kterého se vygeneruje texto pro ```NFT.Text``` pole. 
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224121284-1d2b77a4-6528-4b3f-abfa-56ec107aa07f.png)
 
@@ -132,11 +132,11 @@ async Task CreateTextAction()
 }
 ```
 
-Funkce pro vygenerování Názvu, popisu a tagů NFT je umístěna v rámci komponenty [DataInfoForm.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/0f2fd2a93820add61bac4965a721ee3953a3c7cb/VirtualEconomyFramework/VEBlazor/Components/Minting/DataInfoForm.razor#L9) a to formou jednoduchého tlačítka s obslužnou funkcí ```CreateDescriptionForNFT```:
+Funkce pro vygenerování názvu, popisu a tagů NFT je umístěna v rámci komponenty [DataInfoForm.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/0f2fd2a93820add61bac4965a721ee3953a3c7cb/VirtualEconomyFramework/VEBlazor/Components/Minting/DataInfoForm.razor#L9) a to formou jednoduchého tlačítka s obslužnou funkcí ```CreateDescriptionForNFT```:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224121727-b7b015e7-d011-4735-b26c-ad0614c5975c.png)
 
-AI potřebuje chvíli, nicméně po stisku tohoto tlačítka přijde odpověď a automaticky se vyplní pole pro Name, Tags a Description:
+AI potřebuje chvíli na zpracování, nicméně po stisku tohoto tlačítka přijde odpověď a automaticky se vyplní pole pro Name, Tags a Description:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224122149-fcdeaec6-2b44-430c-9d75-1129bfa638bd.png)
 
@@ -191,11 +191,11 @@ public async Task CreateDescriptionForNFT()
 }
 ```
 
-Funkce zkontroluje jestli je v NFT.Text nějaký obsah, pokud ano, tak ho pošle do AI Assistenta, aby se vytvořil pro NFT Název, popis a tagy. Ty pak vloží do NFT. Doporučuji prozkoumat i jakým způsobem se [VirtualAssistant.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs) baví s ChatGPT. V případě generování info pro NFT je totiž poslán i požadavek na to, aby [ChatGPT vrátil zpět přímo JSON](https://github.com/fyziktom/VirtualEconomyFramework/blob/0f2fd2a93820add61bac4965a721ee3953a3c7cb/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs#L349), který se pak celkem jednoduše [rozparsuje](https://github.com/fyziktom/VirtualEconomyFramework/blob/0f2fd2a93820add61bac4965a721ee3953a3c7cb/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs#L367).
+Funkce zkontroluje, jestli je v NFT.Text nějaký obsah - pokud ano, pošle ho do AI Assistenta, aby se vytvořil pro NFT název, popis a tagy. Ty pak vloží do NFT. Doporučuji prozkoumat i to, jakým způsobem se [VirtualAssistant.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs) baví s ChatGPT. V případě generování info pro NFT je totiž poslán i požadavek na to, aby [ChatGPT vrátil zpět přímo JSON](https://github.com/fyziktom/VirtualEconomyFramework/blob/0f2fd2a93820add61bac4965a721ee3953a3c7cb/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs#L349), který se pak celkem jednoduše [rozparsuje](https://github.com/fyziktom/VirtualEconomyFramework/blob/0f2fd2a93820add61bac4965a721ee3953a3c7cb/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs#L367).
 
-Poslední část integrace je v sekci obrázků. OpenAI má k dispozici přes API [DALL-E-2](https://openai.com/product/dall-e-2) modul. Tato AI je využita pro automatické generování obrázků pro NFT. Integrace proběhla do komponenty [UploadData.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor/Components/Minting/DataUpload/UploadData.razor). Zde přibylo nové [tlačítko](https://github.com/fyziktom/VirtualEconomyFramework/blob/0f2fd2a93820add61bac4965a721ee3953a3c7cb/VirtualEconomyFramework/VEBlazor/Components/Minting/DataUpload/UploadData.razor#L38) a obslužná funkce [CreateImageForNFT](https://github.com/fyziktom/VirtualEconomyFramework/blob/0f2fd2a93820add61bac4965a721ee3953a3c7cb/VirtualEconomyFramework/VEBlazor/Components/Minting/DataUpload/UploadData.razor#L408). Funkce je celkem dlouhá, takže ji zde nebudu kopírovat. Její hlubší popis je již v [tomto článku](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI).
+Poslední část integrace se odehrává v sekci obrázků. OpenAI má k dispozici přes API [DALL-E-2](https://openai.com/product/dall-e-2) modul. Tato AI je využita pro automatické generování obrázků pro NFT. Integrace proběhla do komponenty [UploadData.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor/Components/Minting/DataUpload/UploadData.razor). Zde přibylo nové [tlačítko](https://github.com/fyziktom/VirtualEconomyFramework/blob/0f2fd2a93820add61bac4965a721ee3953a3c7cb/VirtualEconomyFramework/VEBlazor/Components/Minting/DataUpload/UploadData.razor#L38) a obslužná funkce [CreateImageForNFT](https://github.com/fyziktom/VirtualEconomyFramework/blob/0f2fd2a93820add61bac4965a721ee3953a3c7cb/VirtualEconomyFramework/VEBlazor/Components/Minting/DataUpload/UploadData.razor#L408). Protože je tato funkce je celkem dlouhá a obsáhlá, v tomto článku ji zkopírovanou nenajdete. Její hlubší popis je ale již v [tomto článku](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI), který si určitě také přečtěte, pokud vás funkce, jako je tato, zajímají.
 
-Generování obrázků potřebuje vyplněný Název, Tagy a nebo Description. Je ideální když je vyplněné vše. Výsledek vypadá následovně:
+Generování obrázků potřebuje vyplněný Název, Tagy a nebo Description. Ideálně by mělo být vyplněné vše. Výsledek vypadá následovně:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224122523-2c8506d3-394e-4162-af38-ce8697641b9a.png)
 
@@ -203,7 +203,7 @@ Vygenerovaný obrázek se po chvíli čekání objeví v galerii:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224122801-34d3ef05-9a97-4be7-b513-fc055ca50f77.png)
 
-Musím uznat, že má AI trochu smysl pro černý humor :D Nicméně v případech, kdy se Vám obrázek nelíbí, je možné si nechat vygenerovat více variant a ostatní poté smazat, nebo i nechat všechny. Je potřeba jen zvolit, která bude jako hlavní. Takto to vypadá s více návrhy obrázků a je vidět i celkem dobrý progres:
+Možná si při generování obrázků všimnete, že má AI trochu smysl pro černý humor. :D Nicméně v případech, kdy se Vám obrázek nelíbí, je možné nechat si vygenerovat více variant a ostatní poté smazat (nebo si můžete nechat všechny). Jen je potřeba zvolit, která varianta bude hlavní. Takto to vypadá, když se vygeneruje víc návrhů obrázků. (Je vidět i celkem dobrý progres.):
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224123397-e05365e3-aa62-4919-a332-dc9ec445aca8.png)
 
@@ -211,7 +211,7 @@ Celé vygenerované NFT pomocí AI vypadá následovně:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224123536-1a4f5d05-5bdc-4939-aa67-887852e088cc.png)
 
-Takže stačí jen pomocí tlačítka "Finish" NFT vymintovat: 
+Pomocí tlačítka "Finish" můžete NFT vymintovat:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224123828-99a405ea-4405-4934-87ee-6c5b03a1e4be.png)
 
@@ -219,13 +219,13 @@ Po vymintování je již vidět v galerii:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224123995-5e827965-8786-47fe-948a-3be16895126d.png)
 
-A je možné si prohlédnout i detail včetně všech obrázků (nechal jsem tam všechny):
+Je možné si prohlédnout i detail včetně všech obrázků:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224124136-006313b5-edb9-4f02-a2df-f8c8b7780a17.png)
 
-[Zde je odkaz na Blockchain transakci](https://explorer.nebl.io/tx/a65f3b1e951344f335542bb7e9ee092008103025ad1db1b112ceb847312bd9fd). Nelekejte se toho zobrazní textu. Neblio explorer nepodporuje češtinu. Nicméně jak je vidět výše, v aplikacích kolem VEFramework je možné využívat češtinu bez známých problémů. 
+[Zde je odkaz na Blockchain transakci](https://explorer.nebl.io/tx/a65f3b1e951344f335542bb7e9ee092008103025ad1db1b112ceb847312bd9fd). Nelekejte se zobrazní textu - Neblio explorer nepodporuje češtinu. Nicméně jak je vidět výše, v aplikacích kolem VEFramework je možné využívat češtinu bez (známých) problémů.
 
-Postupně budou funkce AI rozšiřovány :)
+Postupně budou funkce AI rozšiřovány. :)
 
 
 
