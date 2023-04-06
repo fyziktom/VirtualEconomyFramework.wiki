@@ -1,6 +1,6 @@
 # AI Učitel španělštiny s možností prodeje lekcí formou NFT
 
-V rámci tohoto článku najdete popis jednoduché Blazor Server aplikace, která využívá ChatGPT k vytváření lekcí Španělštiny z různých jazyků a tyto lekce ukládá v podobě NFT na blockchain. Lekce jsou k dispozici zdarama avšak kdokoliv si může koupit i kopie lekcí, které mu přijdou na jeho adresu v rámci jeho VENFT App, kde si je může kdykoliv v budoucnu jednodušeji najít. 
+V tomto článku najdete popis jednoduché Blazor Server aplikace, která využívá ChatGPT k vytváření lekcí Španělštiny z různých jazyků. Tyto lekce ukládá v podobě NFT na blockchain. Lekce jsou k dispozici zdarma, avšak kdokoliv si může koupit i kopie lekcí, které mu přijdou na jeho adresu v rámci účtu na VENFT App, kde si může lekce kdykoliv v budoucnu jednoduše najít.
 
 ## Demo Aplikace
 
@@ -34,13 +34,13 @@ sequenceDiagram
 
 ```
 
-Nyní ke kódu aplikace. Obecně vychází z apliakce MintFreeForAI, ke které je [k dispozici článek zde](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Blazor-Server-App-pro-tvorbu-NFT-pomoc%C3%AD-AI). Doporučuji si prvně přečíst tento článek než budete pokračovat.
+Nyní ke kódu aplikace. Obecně vychází z apliakce MintFreeForAI, ke které je [k dispozici článek zde](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Blazor-Server-App-pro-tvorbu-NFT-pomoc%C3%AD-AI). Než budete pokračovat, doporučuji si tento článek přečíst.
 
-Jádro aplikace je v podstatě stejné. Jedná se o Blazor Server App s API kontrolérem. Aplikace načítá i Neblio blockchain účet, přes který se mintují NFT a ten také zpracovává příchozí platby za články a mintuje kopie článků zákazníkům, kteří si kopii koupí. 
+Jádro aplikace je v podstatě stejné. Jedná se o Blazor Server App s API kontrolerem. Aplikace načítá i Neblio blockchain účet, přes který se mintují NFT, a ten také zpracovává příchozí platby za články a mintuje kopie článků zákazníkům, kteří si kopii koupí. 
 
-Pro provoz takové aplikace potřebujete ještě OpenAI API klíč. Pro jeho získání je potřeba mít účet na OpenAI.com a vytvořit si nový klíč v nastavení účtu.
+Pro provoz takové aplikace potřebujete také OpenAI API klíč. Pro jeho získání je potřeba mít účet na OpenAI.com a vytvořit si nový klíč v nastavení účtu.
 
-Hlavní odlišnosti oproti aplikaci MintFreeForAI je jednak ve zjednodušení všech formulářů. Vyplňuje se v podstatě jen:
+Hlavní odlišnost oproti aplikaci MintFreeForAI je hlavně ve zjednodušení všech formulářů. Vyplňuje se v podstatě jen:
 
 - téma lekce
 - komentář studenta
@@ -55,13 +55,13 @@ Téma lekce může být například:
 
 apod. 
 
-Komentář studenta se připojuje na konec textu lekce jako feedback pro budoucí zlepšování a jeho zadání je volitelné.
+Komentář studenta se připojuje na konec textu lekce jako feedback pro budoucí zlepšování (jeho zadání je volitelné).
 
 ### Generování textu pomoci ChatGPT
 
 Text generuje ChatGPT pomocí wrapovací třídy [VirtualAssistant.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/Development/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs). Konkrétně k tomu dochází v komponentě [GetText.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEBlazor.Demo.AI.LearnLanguageWithAI/Components/GetText.razor#L181). Zde je postup jednoduchý. Podle typu jazyka (ty jsou definovány v rámci [tohoto enumu](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEBlazor.Demo.AI.LearnLanguageWithAI/Common/CommonComponentBase.cs#L7)) se sestaví request pro ChatGPT. 
 
-Oproti MintFreeForAI se zde nezadává název článku ani tagy. Toto je vygenerováno automaticky během mintování. Proto bylo potřeba rozšířit funkci v rámci [HomeController.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEBlazor.Demo.AI.LearnLanguageWithAI/Controllers/HomeController.cs#L179).
+Oproti MintFreeForAI se zde nezadává název článku ani tagy. Ty jsou vygenerovány automaticky během mintování. Proto bylo potřeba rozšířit funkci v rámci [HomeController.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEBlazor.Demo.AI.LearnLanguageWithAI/Controllers/HomeController.cs#L179).
 
 Pro vytvoření Name, Tags a Descriptions bylo potřeba přidat následující část:
 
@@ -83,13 +83,13 @@ if (!nft.Tags.Contains(lang))
      nft.Tags += $" {lang}";
 ```
 
-Prvně se upraví Text na maximální délku 500 znaků (předpokládá se, že v rámci toho už bude moci ChatGPT rozpoznat hlavní téma lekce). Poté se zavolá funkce [GetNewDataForNFT](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs#L344) z vrámci instance VirtualAssistenta. 
+Nejdřív se upraví Text na maximální délku 500 znaků (předpokládá se, že v rámci toho už bude moct ChatGPT rozpoznat hlavní téma lekce). Poté se zavolá funkce [GetNewDataForNFT](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs#L344) z vrámci instance VirtualAssistenta. 
 
 Do tagů se ještě přidá typ jazyka, například "cz2es" nebo "en2es", apod.
 
 ### Mintování NFT
 
-Aby bylo možné koupit NFT, je potřeba mu nastavit cenu a také nastavit, aby se prodávali jen kopie NFT:
+Aby bylo možné koupit NFT, je potřeba mu nastavit cenu a také příkaz, aby se prodávali pouze kopie NFT:
 
 ```csharp
 nft.Price = 0.5;
@@ -120,7 +120,7 @@ return res.Item2;
 
 ### Seznam lekcí
 
-Poté je možné lekci najít v seznamu posledních lekcí:
+Lekci budete moct najít v seznamu posledních lekcí:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/230151788-567a8fc1-4d81-44f5-8a9d-978c703b4d9e.png)
 
@@ -128,7 +128,7 @@ Případně si otevřít celé znění lekce:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/230151995-e1e6277e-8b62-4afe-8552-054689ced4fd.png)
 
-Senzam se získává z API. Konkrétně se jedná o funkci [GetLastLessons](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEBlazor.Demo.AI.LearnLanguageWithAI/Controllers/HomeController.cs#L87).
+Seznam se získává z API. Konkrétně se jedná o funkci [GetLastLessons](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEBlazor.Demo.AI.LearnLanguageWithAI/Controllers/HomeController.cs#L87).
 
 V rámci této funkce se prvně zjistí jazyk, který se zadává jako parametr GET requestu:
 
@@ -145,7 +145,7 @@ catch (Exception ex)
 }
 ```
 
-A podle jazyka se provede filtrace NFT, které obsahují tag daného jazyka. Ten se přidává před mintováním, jak bylo popsáno výše.
+Podle jazyka se provede filtrace NFT, které obsahují tag daného jazyka. Ten se přidává před mintováním, jak bylo popsáno výše.
 
 ```csharp
 if (VEDLDataContext.Accounts.TryGetValue(MainDataContext.MainAccount, out var account))
@@ -171,7 +171,7 @@ if (VEDLDataContext.Accounts.TryGetValue(MainDataContext.MainAccount, out var ac
 }
 ```
 
-Kvůli tomu, že jsem první zkušební NFT mintoval bez názvu jazyka, tak jsem musel přidat dva custom filtry pro češtinu a angličtinu. Ty zohlednují i případnou kombinaci několika tagů, které když se vyskytují v NFT, tak se jedná také o lekci. Pokud se bude vycházet jen z tagu názvu jazyka, tak stačí jen poslední filtr:
+Kvůli tomu, že jsem první zkušební NFT mintoval bez názvu jazyka, musel jsem přidat dva custom filtry pro češtinu a angličtinu. Ty zohledňují i případnou kombinaci několika tagů, které způsobují, že když se vyskytují v NFT, jedná se také o lekci. Pokud se bude vycházet jen z tagu názvu jazyka, stačí jen poslední filtr:
 
 ```csharp
 var nfts = account.NFTs.Where(n => n.Type == NFTTypes.Post && n.Tags.Contains(language)).ToList();
@@ -228,11 +228,11 @@ Pokud chcete někde v UI zobrazit link na koupení NFT, tak nejjednodušší var
 }
 ```
 
-Pokud je aktivní cena NFT (je větší než 0), tak se zobrazí tlačítko s odkazem na VENFT App, ve které je integrovaná logika pro platební bránu pro nákup NFT. Příklad odkazu na nákup článku je zde:
+Pokud je aktivní cena NFT (= větší než 0), zobrazí se tlačítko s odkazem na VENFT App, ve které je integrovaná logika pro platební bránu a nákup NFT. Příklad odkazu na nákup článku je zde:
 
 [https://apptest.ve-nft.com/buynft?utxo=97dea20c7704fa5dd1f04f45831c1eba8144d4d5208bff87e0967b8cf789dd9b&index=0](https://apptest.ve-nft.com/buynft?utxo=97dea20c7704fa5dd1f04f45831c1eba8144d4d5208bff87e0967b8cf789dd9b&index=0)
 
-Pokud máte již vytvořený účet ve VENFT App, pak po otevření odkazu se načte tento screen:
+Pokud máte již vytvořený účet ve VENFT App, pak se po otevření odkazu načte tento screen:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/230152433-d276092b-68e4-4723-a7b2-d2f3d403ce17.png)
 
@@ -240,7 +240,7 @@ Tam je potřeba vyplnit své heslo pro odemčení VENFT App účtu, aby se mohla
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/230152594-2eecb25a-8264-4b43-ba54-78508b42b35f.png)
 
-Kromě 0.5 NEBL je potřeba mít i alespoň 10 VENFT tokenů, aby bylo možné poslat tzv. NFT Payment, která obsahuje informace pro zprocesování odeslání NFT. Na blockchainu je totiž možné zkombinovat do jedné transakce platbu i datovou část. Nositelem té datové části jsou právě tokeny (v tomto případě VENFT tokeny). 
+Kromě 0.5 NEBL je potřeba mít také alespoň 10 VENFT tokenů, aby bylo možné poslat tzv. NFT Payment, která obsahuje informace pro zprocesování odeslání NFT. Na blockchainu je totiž možné zkombinovat do jedné transakce platbu i datovou část. Nositelem datové části jsou právě tokeny (v tomto případě VENFT tokeny). 
 
 Po odeslání transakce vypadá screen následovně:
 
@@ -248,7 +248,7 @@ Po odeslání transakce vypadá screen následovně:
 
 Pod tlačítkem je možné najít odkaz na Neblio explorer, kde se cca do 30-60 sekund objeví záznam o provedené transakci. Vzorová transakce je [zde](https://explorer.nebl.io/tx/da04bfdf98f30fbf3f4496928023e26f6daca4c9037b4ea3534e1e311f2a8f27).
 
-_Pro zjednodušení si můžete v tomto případě představit NFT Payment jako prázdný formulář pro objednávku, který má "vodoznak" VENFT a je na něm rovnou přidělaná bankovka s hodnotou odpovídající přesné výši platby za to co kupujete._
+_Pro zjednodušení si můžete v tomto případě představit NFT Payment jako prázdný formulář pro objednávku, který má "vodoznak" VENFT a je na něm rovnou přidělaná bankovka s hodnotou přesně odpovídající výši platby za to, co kupujete._
 
 NFT Payment obsahuje následující informace:
 
@@ -261,13 +261,13 @@ NFT Payment obsahuje následující informace:
 | NFTUtxoTxId | 97dea20c7704fa5dd1f04f45831c1eba8144d4d5208bff87e0967b8cf789dd9b |
 | NFTUtxoIndex | 0 |
 
-Kde hlavní je Price (Cena) a NFTUtxoTxId a NFTUtxoIndex, které identifikují konkrétní NFT, které se kupuje.
+Zde je hlavní Price (Cena) a NFTUtxoTxId a NFTUtxoIndex - ty identifikují konkrétní NFT, které se kupuje.
 
-Na detailu částek v transakci můžete vidět, že na adresu účtu, které vlastní NFT bylo posláno opravdu 0.5 NEBL a 1 VENFT Token:
+Na detailu částek v transakci můžete vidět, že na adresu účtu, který vlastní NFT, bylo posláno opravdu 0.5 NEBL a 1 VENFT Token:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/230153853-f3cbb2ab-d806-4ff2-9e6f-a2df5215e00f.png)
 
-Po zpracování odbavení NFT, o což se stará logika [NeblioAccountBase.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEDriversLite/Neblio/NeblioAccountBase.cs#L2305).
+O zpracování odbavení NFT se stará logika [NeblioAccountBase.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEDriversLite/Neblio/NeblioAccountBase.cs#L2305).
 
 Po zpracování transakce přijde do VENFT App článek. Viz následující pohled do Galerie NFT:
 
@@ -277,13 +277,13 @@ Transakce odbavení NFT je zde:
 
 [https://explorer.nebl.io/tx/48b9e8268f36bbb0193768745f338792bc5b8a8c458131938da24dc8f01f4890](https://explorer.nebl.io/tx/48b9e8268f36bbb0193768745f338792bc5b8a8c458131938da24dc8f01f4890)
 
-V této transakci dojde opět k několika krokům současně. Pro pochopení je potřeba se podívat na detaily transakce ve formě JSON. Tu je možné najít [zde v rámci Nebio exploreru](https://explorer.nebl.io/api/getrawtransaction?txid=48b9e8268f36bbb0193768745f338792bc5b8a8c458131938da24dc8f01f4890&decrypt=1).
+V této transakci probíhá opět několik kroků současně. Pro pochopení je potřeba se podívat na detaily transakce ve formě JSON. Tu je možné najít [zde v rámci Nebio exploreru](https://explorer.nebl.io/api/getrawtransaction?txid=48b9e8268f36bbb0193768745f338792bc5b8a8c458131938da24dc8f01f4890&decrypt=1).
 
 Na transakci je vidět, že má celkem 3 vstupy:
 
-- První vstup č.0 je zdroj pro mintování nového NFT, v tomto případě lot s 487 VENFT tokeny. 
-- Druhý vstup č.1, je Neblio pro zaplacení poplatku za provedení transakce. 
-- Třetí vstup č.2, je původní token získaný v rámci transakce NFT Payment. 
+- První vstup č.0 je zdroj pro mintování nového NFT, v tomto případě lot s 487 VENFT tokeny.
+- Druhý vstup č.1 je Neblio pro zaplacení poplatku za provedení transakce.
+- Třetí vstup č.2 je původní token získaný v rámci transakce NFT Payment.
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/230155143-64ff7f57-c493-4338-8e74-f6b67bbc2147.png)
 
@@ -302,15 +302,15 @@ Druhé dva výstupy:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/230156242-deba07fe-06c7-48fd-8a80-41b2b294069e.png)
 
-Pro platbu poplatku je použita přijatá platba 0.5 NEBL. Díky tomu se také dobře propojí v rámci jedné transakce s NFT Receipt.
+Pro platbu poplatku je použita přijatá platba 0.5 NEBL. Díky tomu se tyto platby propojí v rámci jedné transakce s NFT Receipt.
 
-Tímto způsobem je možné prodat v podstatě jakékoliv NFT. Tedy jedná se o univerzální postup, jehož logika je již vyřešena v rámci knihovny [VEDriversLite](https://www.nuget.org/packages/VEFramework.VEDriversLite/).
+Tímto způsobem je možné prodat v podstatě jakékoliv NFT. Jedná se tedy o univerzální postup, jehož logika je již vyřešena v rámci knihovny [VEDriversLite](https://www.nuget.org/packages/VEFramework.VEDriversLite/).
 
 NFT Receipts je možné vidět ve VENFT App pod účtem prodejce:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/230158835-b93dfbc7-4d02-49a7-9a5f-32dfda031a03.png)
 
-V tomto je i výhoda kombinace VENFT App a serverové či nějaké konzolové aplikace. Můžou totiž používat stejnou adresu. Tedy například si vytvořím VENFT App účet, provedu backup a backup file použiju jako zdrojový pro serverovou aplikaci. Díky tomu pak vidím ve VENFT App co se děje na "serverovém" účtu. 
+V tomto je i výhoda kombinace VENFT App a serverové nebo konzolové aplikace. Můžou totiž používat stejnou adresu. Vytvořím si například VENFT App účet, provedu backup a backup file použiju jako zdroj pro serverovou aplikaci. Díky tomu pak ve VENFT App vidím, co se děje na "serverovém" účtu. 
 
 
 
