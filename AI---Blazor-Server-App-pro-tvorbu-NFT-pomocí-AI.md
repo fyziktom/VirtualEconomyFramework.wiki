@@ -1,12 +1,12 @@
-V tomto článku popíšu jak vytvořit jednoduchý server, který pomůže vytvářet dataset pro učení AI s pomocí NFT. 
+V tomto článku se dozvíte, jak vytvořit jednoduchý server, který pomáhá vytvářet dataset pro učení AI za pomoci NFT. 
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224564651-ac7879ee-87dc-476e-96de-c2363ca46162.png)
 
-Aplikace, která zde bude popsána má jednoduchý úkol. Prvně ChatGPT pomůže vytvořit text pro uživatele na základě ním zadané základní myšlenky, následně podle textu vytvoří název, tagy a popis. Poté další DALL-E-2 AI modul vytvoří 4 návrhy obrázků, které uživatel ohodnotí a nakonec vymintuje NFT. Ideální je, aby uživatel provedl i korekturu textu či jinak doplnil/upravil informace. Při mintování se totiž uloží i originální návrhy od AI, takže ta se pak může jednoduše z datasetu učit. Vymintování NFT probíhá na straně serveru, takže je z pohledu uživatele bez problému.
+Aplikace, která je zde popsána, má jednoduchý úkol. Nejdříve ChatGPT vytvoří text pro uživatele na základě základní myšlenky, kterou mu uživatel zadal. Následně podle textu vytvoří název, tagy a popis. Poté další DALL-E-2 AI modul vytvoří 4 návrhy obrázků, které uživatel ohodnotí, a nakonec vymintuje NFT. Ideální je, když uživatel provede i kontrolu textu, který ChatGPT vytvoří, či jinak doplní / upraví informace v textu obsažené. Při mintování se totiž uloží i originální návrhy od AI, která se pak díky tomu může jednoduše z datasetu učit. Vymintování NFT probíhá na straně serveru, takže je z pohledu uživatele bez problému a není potřeba další akce.
 
 ### Aplikace
 
-Základní aplikace vychází z ```Blazor Server App```. Hned ze začátku bylo potřeba přidat prostor pro sdílená data [MainDataContext.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/MainDataContext.cs) a službu pro načtení a nastartování Neblio účtu, [VEDriversLiteCore.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/VEDriversLiteCore.cs). V této službě stojí za vypíchnutí následující:
+Základní aplikace vychází z ```Blazor Server App```. Hned ze začátku bylo potřeba přidat prostor pro sdílená data [MainDataContext.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/MainDataContext.cs) a službu pro načtení a nastartování Neblio účtu, [VEDriversLiteCore.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/VEDriversLiteCore.cs). V této službě stojí za to vyzdvihnout následující:
 
 #### Načtení OpenAI API klíče a inicializace AI VirtualAssistant:
 
@@ -56,7 +56,7 @@ var res = await VEDLDataContext.Storage.AddDriver(new VEDriversLite.StorageDrive
 
 Načtení klíčů ze souboru nastavení [appsettings.json](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/appsettings.json). 
 
-_Poznámka: ukládání klíčů touto formou není ideal, takže je to jen v rámci zjednodušení. Pro ostré nasazení je ideální použít robustnější systém (AzureKeyVault, apod.)_
+_Poznámka: Ukládání klíčů touto formou není ideální, slouží to pouze ke zjednodušení. Pro ostré nasazení je vhodné použít robustnější systém. (AzureKeyVault, apod.)_
 
 ```csharp
 using VEDriversLite.Dto;
@@ -71,17 +71,17 @@ if (keys == null || keys.Count == 0)
 }
 ```
 
-Klíče v ```appsettings.json``` je zatím provizorní řešení kvůli zjednodušení vývoje, testování, apod. Není to ideální řešení pro ostrý provoz, nicméně při zajištění bezpečnosti přístupu na server se nejedná ani o vyloženě nebezpečný přístup. Nicméně v appsettings je nyní uložený buď přímo privátní klíč a nebo je možné zadat zašifrovaný klíč (oboje jako položka ```EKey```), ale je v tu chvíli potřeba vyplnit i heslo (```Password```). Privátní klíč je možné získat například z backup souboru z [VENFT App](https://apptest.ve-nft.com/) a nebo i exportem z desktopové Neblio QT Wallet](https://nebl.io/wallets/). Při exportu z VENFT App bude v zašifrované podobě a potřebuje ještě heslo. Neblio QT Wallet jej exportuje v nešifrované podobě příkazem ```dumpprivkey <neblioaddress>```.
+Klíče v ```appsettings.json``` jsou zatím provizorním řešením kvůli zjednodušení vývoje, testování, apod. Není to ideální řešení pro ostrý provoz, nicméně při zajištění bezpečnosti přístupu na server se nejedná ani o vyloženě nebezpečný přístup. V appsettings je nyní uložený buď přímo privátní klíč, a nebo je možné zadat zašifrovaný klíč (oboje jako položka ```EKey```). V tu chvíli je potřeba vyplnit i heslo (```Password```). Privátní klíč je možné získat například z backup souboru z [VENFT App](https://apptest.ve-nft.com/), nebo exportem z desktopové Neblio QT Wallet](https://nebl.io/wallets/). Při exportu z VENFT App bude klíč v zašifrované podobě a k jeho dešifrování je potřeba ještě heslo. Neblio QT Wallet jej exportuje v nešifrované podobě příkazem ```dumpprivkey <neblioaddress>```.
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224560293-c0d8c9a2-1dde-4c67-a641-0915e82b8626.png)
 
-Rutinu pro načtení účtu zde kopírovat nebudu. Je k dispozici [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/8bbf36cf95936196d864152ef81012c0e8afb098/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/VEDriversLiteCore.cs#L87). V rutině je možné nechat načíst i celý VENFT Backup file. To se provede tak, že se do složky aplikace umístí i Backup soubor z VENFT App, ze kterého se změní název na formát "NeblioAddresa-backup.json". Pokud je stejná adresa zadaná i v ```keys``` v ```appsettings.json```, tak se zkusí načíst. Konkrétně je to vidět [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/8bbf36cf95936196d864152ef81012c0e8afb098/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/VEDriversLiteCore.cs#L104).
+Rutina pro načtení účtu je k dispozici [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/8bbf36cf95936196d864152ef81012c0e8afb098/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/VEDriversLiteCore.cs#L87). V rutině je možné nechat načíst i celý VENFT Backup file. To se provede tak, že se do složky aplikace umístí i Backup soubor z VENFT App, ze kterého se změní název na formát "NeblioAddresa-backup.json". Pokud je stejná adresa zadaná i v ```keys``` v ```appsettings.json```, zkusí se načíst. Lépe je to vidět [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/8bbf36cf95936196d864152ef81012c0e8afb098/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/VEDriversLiteCore.cs#L104).
 
-Službu ```VEDriversLiteCore.cs``` je potřeba přidat do builderu aplikace, aby se nastartovala. Přidání je [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/8bbf36cf95936196d864152ef81012c0e8afb098/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Program.cs#L45).
+Službu ```VEDriversLiteCore.cs``` je potřeba přidat do builderu aplikace, aby se nastartovala. Proces přidání najdete [zde](https://github.com/fyziktom/VirtualEconomyFramework/blob/8bbf36cf95936196d864152ef81012c0e8afb098/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Program.cs#L45).
 
-#### API kontrolér
+#### API kontroler
 
-Jako další krok bylo vytvoření hlavního kontroléru API, [HomeController.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Controllers/HomeController.cs). Nyní obsahuje jen několik funkcí:
+Jako další krok bylo vytvoření hlavního kontroleru API, [HomeController.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Controllers/HomeController.cs). Nyní obsahuje jen několik funkcí:
 
 - [GetNFT](https://github.com/fyziktom/VirtualEconomyFramework/blob/8bbf36cf95936196d864152ef81012c0e8afb098/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Controllers/HomeController.cs#L63)
 - [MintPostNFT](https://github.com/fyziktom/VirtualEconomyFramework/blob/8bbf36cf95936196d864152ef81012c0e8afb098/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Controllers/HomeController.cs#L128)
@@ -89,7 +89,7 @@ Jako další krok bylo vytvoření hlavního kontroléru API, [HomeController.cs
 - [AIGetNFTData](https://github.com/fyziktom/VirtualEconomyFramework/blob/8bbf36cf95936196d864152ef81012c0e8afb098/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Controllers/HomeController.cs#L229)
 - [AIGetNFTImage](https://github.com/fyziktom/VirtualEconomyFramework/blob/8bbf36cf95936196d864152ef81012c0e8afb098/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Controllers/HomeController.cs#L260)
 
-Abych se neopakoval, tak [zde je článek, který popisuje jak fungují funkce pro vytvoření Textu a obsahu NFT pomocí AI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI). V kontroleru jsou funkce v podstatě jen wrapnuté do funkcí, které je vystavují ven na API.
+Toto téma rozebírá [tento článek, který popisuje jak fungují funkce pro vytvoření Textu a obsahu NFT pomocí AI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI). V kontroleru jsou takové funkce v podstatě jen wrapnuté do funkcí, které je vystavují ven na API.
 
 Trochu odlišná je funkce pro mintování NFT. Ta totiž obsahuje i upload originálních textů od AI. Jedná se o [tuto část](https://github.com/fyziktom/VirtualEconomyFramework/blob/8bbf36cf95936196d864152ef81012c0e8afb098/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Controllers/HomeController.cs#L140):
 
@@ -124,7 +124,7 @@ using (Stream ms = new MemoryStream(file))
 }
 ```
 
-Další postup je dost podobný jako ve výše uvedeném článku s jednou odlišností a to, že účet je uložený ve slovníku v rámci VEDLDataContextu:
+Další postup je dost podobný jako ve výše uvedeném článku, pouze s jednou odlišností - účet je uložený ve slovníku v rámci VEDLDataContextu:
 
 ```csharp
 using VEDriversLite;
@@ -142,11 +142,11 @@ else
     res.Item2 = "Cannot find MainAccount.";
 ```
 
-Protože se jedná o typ ```ConcurrentDictionary```, tak je tím trochu zajištěno, že by neměli dva klienti přistoupit k účtu najednou. Nicméně není zde ošetřena odpověď klientovi, že má počkat a nebo zařazení na "čekací listinu". Nicméně to doplním postupně. Budou z toho alespoň zajímavé články :)
+Protože se jedná o typ ```ConcurrentDictionary```, je tím částečně zajištěno, že dva klienti by neměli přistoupit k účtu najednou. Nicméně není zde ošetřena odpověď klientovi, že má počkat, nebo zařazení na "čekací listinu". To bude doplněno postupně.
 
 #### Přidání Swagger OpenAPI
 
-Co se týká kontroleru API, tak poslední, co stojí za zmínku, je přidání Swagger API balíčku:
+Co se týká kontroleru API, to poslední, co stojí za zmínku, je přidání Swagger API balíčku:
 
 ```
 dotnet add package Swashbuckle.AspNetCore--version 6.5.0
@@ -177,7 +177,7 @@ Poté je možné mít k dispozici testovací stránku na volání API příkazů
 
 #### Externí zdroje a import usingů
 
-Jako další je vhodné vědět, že je potřeba přidat linky na externí zdroje pro CSS a JavaScripty pro Blazorise a VEBlazor. To se u Blazor Server App dělá v souboru [_Layout.cshtml](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Pages/_Layout.cshtml).
+Dále je dobré vědět, že je potřeba přidat linky na externí zdroje pro CSS a JavaScripty pro Blazorise a VEBlazor. To se u Blazor Server App dělá v souboru [_Layout.cshtml](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Pages/_Layout.cshtml).
 
 V [_Imports.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/172-automatic-nft-description-by-ai/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/_Imports.razor) je vhodné doplnit následující knihovny:
 
@@ -208,11 +208,11 @@ Hlavní logika aplikace je v tuto chvíli v hlavních dvou stránkách:
 
 #### Index
 
-Na hlavní stránce (Index), je možnost vytvořit NFT pomocí AI. Jedná se vesměs o volání příkazů API po kliknutí na tlačítko. Nicméně za zmínku stojí alespoň využití [NFTDataItem.TagsList](https://github.com/fyziktom/VirtualEconomyFramework/blob/8c9cf2ccc8403500586f84a9b616ce987588053c/VirtualEconomyFramework/VEDriversLite/NFT/Dto/NFTDataItem.cs#L105) na uložení [hodnocení jednotlivých DataItem položek](https://github.com/fyziktom/VirtualEconomyFramework/blob/8bbf36cf95936196d864152ef81012c0e8afb098/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Pages/Index.razor#L236), v tomto případě obrázků, které AI vytvořila a uživatel hodnotí jejich přesnost, apod. V praxi to u seznamu obrázků vypadá následovně:
+Na hlavní stránce (Index), je možnost vytvořit NFT pomocí AI. Jedná se vesměs o volání příkazů API po kliknutí na tlačítko. Nicméně za zmínku stojí alespoň využití [NFTDataItem.TagsList](https://github.com/fyziktom/VirtualEconomyFramework/blob/8c9cf2ccc8403500586f84a9b616ce987588053c/VirtualEconomyFramework/VEDriversLite/NFT/Dto/NFTDataItem.cs#L105) na uložení [hodnocení jednotlivých DataItem položek](https://github.com/fyziktom/VirtualEconomyFramework/blob/8bbf36cf95936196d864152ef81012c0e8afb098/VirtualEconomyFramework/VEBlazor.Demo.AI.MintFreeForAI/Pages/Index.razor#L236), v případě obrázků, které AI vytvořila a uživatel hodnotí jejich přesnost, apod. V praxi to u seznamu obrázků vypadá následovně:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224564741-7a1fde06-ca3b-4412-b48e-ee9814d82c14.png)
 
-Na Index stránce se ještě postupně kolektují originální infomace od AI + Base story od uživatele, které pak můžou sloužit pro porovnání v rámci učení (AI vygenerované vs. uživatelem upravené/doplněné). 
+Na Index stránce se ještě postupně kolektují originální infomace od AI + Base story od uživatele, které pak můžou sloužit pro porovnání v rámci učení (AI vygenerované vs. uživatelem upravené / doplněné).
 
 Objekt pro zpracování těchto informací se jmenuje ```AdditionalInfo```:
 
@@ -228,15 +228,15 @@ public class AdditionalInfo
 }
 ```
 
-Tento objekt se posílá na API při požadavku na mintování, tak jak bylo popsáno výše.
+Tento objekt se posílá na API při požadavku na mintování, jak bylo popsáno výše.
 
-Na hlavní stránce je možné ještě vyplnit Neblio Blockchain adresu, kam si může uživatel nechat poslat NFT. Logika je taková, že pokud nevyplní nic, tak se NFT vymintuje na Main adrese a pokud nějakou vyplní, tak se pošle na tu, kterou vyplní.
+Na hlavní stránce je možné také vyplnit Neblio Blockchain adresu, kam si může uživatel nechat poslat NFT. Logika je taková, že pokud nevyplní nic, NFT se vymintuje na Main adrese, a pokud adresu vyplní, pošle se NFT tam.
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224565034-3a185cd7-c0b7-4a2b-8bc8-fa519f51703e.png)
 
 Validace Neblio adresy probíhá automaticky díky využití komponenty [NeblioAddressInput.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/main/VirtualEconomyFramework/VEBlazor/Components/Account/NeblioAddressInput.razor) z VEBlazor.
 
-Po vymintování uživatel na stránce vidí odkaz na transakci v Neblio Blockchain Exploreru (tam to trvá tak 30-60s než se transakce zobrazí) anebo pomocí Search stránky ji může najít v podstatě okamžitě a touto formou i sdílet. Proto slouží tlačítko na kopírování odkazu pro sdílení:
+Po vymintování vidí uživatel na stránce odkaz na transakci v Neblio Blockchain Exploreru (tam to trvá cca 30-60s, než se transakce zobrazí), nebo ji může pomocí Search stránky najít v podstatě okamžitě a touto formou i sdílet. Proto slouží tlačítko na kopírování odkazu zároveň ke sdílení:
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224565374-84390c1c-face-40ea-8758-581975cf2f47.png)
 
@@ -248,7 +248,7 @@ Druhá stránka (Search) je ještě jednodušší. Slouží k načtení obsahu N
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224564274-a7a3059d-20a3-49cd-93a4-b75e1363b6bd.png)
 
-nebo Url:
+nebo do URL:
 
 [https://mintfreeforai.azurewebsites.net//search?txid=3145acb39b196f9831983ba6f0609a52696595de354d47a82415cbf7093e9976](https://mintfreeforai.azurewebsites.net//search?txid=3145acb39b196f9831983ba6f0609a52696595de354d47a82415cbf7093e9976)
 
@@ -260,7 +260,7 @@ kde parametr txid je Id NFT Transakce. V kódu se získává automaticky díky B
 public string NFTTxId {get;set;} = string.Empty;
 ```
 
-Supr na tom je, že můžete mít velmi jednoduchou cestou jiný název parametru a proměnné. Blazor zajistí načtení hodnoty pokud je parametr poskytnut v url. Je však potřeba zajistit načtení akce, pokud je v NFTTxId nějaký text. Proto je potřeba přepsat OnAfterRenderAsync funkci:
+Skvělé na tom je, že můžete mít velmi jednoduchou cestou jiný název parametru a proměnné. Blazor zajistí načtení hodnoty, pokud je parametr poskytnut v URL. Je však potřeba zajistit načtení akce, pokud je v NFTTxId nějaký text. Proto se musí přepsat OnAfterRenderAsync funkce:
 
 ```csharp
 protected override async Task OnAfterRenderAsync(bool firstLoad)
@@ -273,7 +273,7 @@ protected override async Task OnAfterRenderAsync(bool firstLoad)
 }
 ```
 
-Search stránka zobrazuje i originální data od AI. Ty byly při mintování uloženy do formy NFTDataItem, tedy do formy nějakého souboru, který je uložený na uložišti, v tomto případě se jedná o IPFS.
+Search stránka zobrazuje i originální data od AI. Ty byly při mintování uloženy do formy NFTDataItem, tedy do formy souboru, který je uložený na uložišti, v tomto případě se jedná o IPFS.
 
 Načtení souboru a jeho deserializace probíhá následovně:
 
@@ -306,10 +306,10 @@ if (it != null)
 }
 ```
 
-Zde se spoléhá na to, že je v galerii DataItems jen jedna JSON položka. Jinak by tento algoritmus vzal vždy jen tu, na kterou narazí jako první, a kdyby to náhodou nebyla JSON položka obsahující objekt ```AdditionalInfo```, tak by nepokračoval dál.
+Zde se spoléhá na to, že je v galerii DataItems jen jedna JSON položka. Jinak by tento algoritmus použil vždy jen tu, na kterou narazí jako první. Pokud by se nejednalo o JSON položku obsahující objekt ```AdditionalInfo```, nepokračoval by dál.
 
 ![obrazek](https://user-images.githubusercontent.com/78320021/224565424-ea8f6117-6986-40a7-abd9-f3b6a7d11a12.png)
 
-To je asi vše důležité ohledně tohoto dema. Postupně projde refaktoringem a doplnění ještě pár funkcí.
+To nejdůležitější ohledně dema v článku zaznělo. Postupně projde refaktoringem a dočká se i doplnění ještě několika funkcí.
 
 
