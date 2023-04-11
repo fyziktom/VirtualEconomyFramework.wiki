@@ -61,7 +61,7 @@ Komentář studenta se připojuje na konec textu lekce jako feedback pro budouc�
 
 Text generuje ChatGPT pomocí wrapovací třídy [VirtualAssistant.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/Development/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs). Konkrétně k tomu dochází v komponentě [GetText.razor](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEBlazor.Demo.AI.LearnLanguageWithAI/Components/GetText.razor#L181). Zde je postup jednoduchý. Podle typu jazyka (ty jsou definovány v rámci [tohoto enumu](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEBlazor.Demo.AI.LearnLanguageWithAI/Common/CommonComponentBase.cs#L7)) se sestaví request pro ChatGPT. 
 
-Oproti MintFreeForAI se zde nezadává název článku ani tagy. Ty jsou vygenerovány automaticky během mintování. Proto bylo potřeba rozšířit funkci v rámci [HomeController.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEBlazor.Demo.AI.LearnLanguageWithAI/Controllers/HomeController.cs#L179).
+Narozdíl od MintFreeForAI se zde nezadává název článku ani tagy. Ty jsou vygenerovány automaticky během mintování. Proto bylo potřeba rozšířit funkci v rámci [HomeController.cs](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEBlazor.Demo.AI.LearnLanguageWithAI/Controllers/HomeController.cs#L179).
 
 Pro vytvoření Name, Tags a Descriptions bylo potřeba přidat následující část:
 
@@ -83,7 +83,7 @@ if (!nft.Tags.Contains(lang))
      nft.Tags += $" {lang}";
 ```
 
-Nejdřív se upraví Text na maximální délku 500 znaků (předpokládá se, že v rámci toho už bude moct ChatGPT rozpoznat hlavní téma lekce). Poté se zavolá funkce [GetNewDataForNFT](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs#L344) z vrámci instance VirtualAssistenta. 
+Nejdřív se upraví Text na maximální délku 500 znaků (předpokládá se, že v rámci toho už bude moct ChatGPT rozpoznat hlavní téma lekce). Poté se zavolá funkce [GetNewDataForNFT](https://github.com/fyziktom/VirtualEconomyFramework/blob/b053ff2232cf970a05e96dcf1bd75fb10e346d9d/VirtualEconomyFramework/VEDriversLite.AI.OpenAI/VirtualAssistant.cs#L344) v rámci instance VirtualAssistenta. 
 
 Do tagů se ještě přidá typ jazyka, například "cz2es" nebo "en2es", apod.
 
