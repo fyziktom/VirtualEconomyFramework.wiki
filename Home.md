@@ -34,12 +34,13 @@ Learn how to use VEFramework and how it can help you to solve your business need
 
 ### OpenAI
 
-1. [Create NFT content with OpenAI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI)
-2. [Integration of OpenAI into VENFT App](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Z%C3%A1kladn%C3%AD-integrace-AI-do-VENFT-App)
-3. [AI Spanish Teacher with the possibility of selling NFT lessons](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---AI-U%C4%8Ditel-%C5%A0pan%C4%9Bl%C5%A1tiny-s-mo%C5%BEnost%C3%AD-prodeje-lekc%C3%AD-formou-NFT)
+1. [Basic integration of OpenAI into VENFT App](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Z%C3%A1kladn%C3%AD-integrace-AI-do-VENFT-App)
+2. [Create NFT content with OpenAI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI)
+3. [Creating a Mermaid chart from text using ChatGPT](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Vytvo%C5%99en%C3%AD-Mermaid-grafu-z-textu-pomoc%C3%AD-ChatGPT)
 4. [Blazor Server App for creating NFT using AI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Blazor-Server-App-pro-tvorbu-NFT-pomoc%C3%AD-AI)
 5. [Integration of OpenAI Whisper into VENFT](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Integrace-OpenAI-Whisper-do-VENFT)
-6. [Creating a Mermaid chart from text using ChatGPT](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Vytvo%C5%99en%C3%AD-Mermaid-grafu-z-textu-pomoc%C3%AD-ChatGPT)
+6. [AI Spanish Teacher with the possibility of selling NFT lessons](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---AI-U%C4%8Ditel-%C5%A0pan%C4%9Bl%C5%A1tiny-s-mo%C5%BEnost%C3%AD-prodeje-lekc%C3%AD-formou-NFT)
+
 
 ### EntitiesBlocks
 
