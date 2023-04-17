@@ -7,13 +7,10 @@ Learn how to use VEFramework and how it can help you to solve your business need
 1. [Get started with VEDriversLite](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Getting-Started-With-VEDriversLite)
 2. [Read about the architecture and transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/VE-Framework---Architecture-&-Transactions)
 3. [Create simple Blazor WASM App for browsing Blockchain Address Transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Jednoduch%C3%BD-prohl%C3%AD%C5%BEe%C4%8D-Neblio-Blockchain-adres)
-
-## How to start building
-
-1. [Read developer guide](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Developer-guide)
-2. [Integrate SonarQube](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Integrating-SonarQube)
-3. [Publish VENFT app to IPFS](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Publishing-VENFT-APP-to-IPFS)
-4. [Call the VENFT API with Python](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Call-the-VENFT-App-Server-API-from-Python)
+4. [Read developer guide](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Developer-guide)
+5. [Integrate SonarQube](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Integrating-SonarQube)
+6. [Publish VENFT app to IPFS](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Publishing-VENFT-APP-to-IPFS)
+7. [Call the VENFT API with Python](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Call-the-VENFT-App-Server-API-from-Python)
 
 ### Dockerizing
 
@@ -22,14 +19,7 @@ Learn how to use VEFramework and how it can help you to solve your business need
 3. [Dockerize IPFS](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Dockerizing-IPFS)
 4. [Use docker-compose to run and connect VENFT server, Neblio and IPFS](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Docker-Compose-VENFTAPP-Server,-Nebliod,-IPFS-Node)
 
-## Examples
-
-1. [Create NFT content with OpenAI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI)
-2. [Automatic analysis of XrayImage NFTs with IBM Watson AI Assistant](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Automatick%C3%A1-anal%C3%BDza-RTG-NFT-pomoc%C3%AD-IBM-Watson-Assistant-AI)
-3. [Read about signatures and verification of messages with NBitcoin library](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Signature-and-verification-of-messages-with-NBitcoin-library)
-4. [Integration of OpenAI into VENFT App](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Z%C3%A1kladn%C3%AD-integrace-AI-do-VENFT-App)
-
-## How to contribute
+### How to contribute
 
 1. [Read the contributing guide](https://github.com/fyziktom/VirtualEconomyFramework/blob/feat-readme/CONTRIBUTING.md)
 2. [How to create issues](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Guidelines---Issue-Creation)
@@ -37,3 +27,24 @@ Learn how to use VEFramework and how it can help you to solve your business need
 4. [How to create pull requests](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Guidelines---Merge--Pull-Request)
 5. [How does the code review work](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Guidelines---Code-Review)
 
+## Demo and tutorials
+
+1. [Automatic analysis of XrayImage NFTs with IBM Watson AI Assistant](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Automatick%C3%A1-anal%C3%BDza-RTG-NFT-pomoc%C3%AD-IBM-Watson-Assistant-AI)
+2. [Read about signatures and verification of messages with NBitcoin library](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Signature-and-verification-of-messages-with-NBitcoin-library)
+
+### OpenAI
+
+1. [Create NFT content with OpenAI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI)
+2. [Integration of OpenAI into VENFT App](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Z%C3%A1kladn%C3%AD-integrace-AI-do-VENFT-App)
+3. [AI Spanish Teacher with the possibility of selling NFT lessons](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---AI-U%C4%8Ditel-%C5%A0pan%C4%9Bl%C5%A1tiny-s-mo%C5%BEnost%C3%AD-prodeje-lekc%C3%AD-formou-NFT)
+4. [Blazor Server App for creating NFT using AI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Blazor-Server-App-pro-tvorbu-NFT-pomoc%C3%AD-AI)
+5. [Integration of OpenAI Whisper into VENFT](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Integrace-OpenAI-Whisper-do-VENFT)
+6. [Creating a Mermaid chart from text using ChatGPT](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Vytvo%C5%99en%C3%AD-Mermaid-grafu-z-textu-pomoc%C3%AD-ChatGPT)
+
+### EntitiesBlocks
+
+1. [Basic introduction to the VEDriversLite.EntitiesBlocks library](https://github.com/fyziktom/VirtualEconomyFramework/wiki/EntitiesBlocks---Z%C3%A1kladn%C3%AD-%C3%BAvod-do-knihovny-VEDriversLite.EntitiesBlocks)
+2. [Creating Blocks](https://github.com/fyziktom/VirtualEconomyFramework/wiki/EntitiesBlocks---Vytv%C3%A1%C5%99en%C3%AD-Blok%C5%AF)
+3. [Block generation using the PV plant simulator](https://github.com/fyziktom/VirtualEconomyFramework/wiki/EntitiesBlocks---Generov%C3%A1n%C3%AD-blok%C5%AF-pomoc%C3%AD-simul%C3%A1toru-fotovoltaick%C3%A9-elektr%C3%A1rny)
+4. [Equipment simulators](https://github.com/fyziktom/VirtualEconomyFramework/wiki/EntitiesBlocks---Simul%C3%A1tory-za%C5%99%C3%ADzen%C3%AD)
+5. [Energy model of a small hotel](https://github.com/fyziktom/VirtualEconomyFramework/wiki/EntitiesBlocks---Energetick%C3%BD-model-mal%C3%A9ho-hotelu)
