@@ -2,15 +2,18 @@
 
 Learn how to use VEFramework and how it can help you to solve your business needs.
 
+Some of the articles has been written in the Czech language, so please use the transaltor in the browser (or plugin) to translate them to your language.
+
 ## How to get started
 
-1. [Get started with VEDriversLite](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Getting-Started-With-VEDriversLite)
-2. [Read about the architecture and transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/VE-Framework---Architecture-&-Transactions)
-3. [Create simple Blazor WASM App for browsing Blockchain Address Transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Jednoduch%C3%BD-prohl%C3%AD%C5%BEe%C4%8D-Neblio-Blockchain-adres)
-4. [Read developer guide](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Developer-guide)
-5. [Integrate SonarQube](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Integrating-SonarQube)
-6. [Publish VENFT app to IPFS](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Publishing-VENFT-APP-to-IPFS)
-7. [Call the VENFT API with Python](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Call-the-VENFT-App-Server-API-from-Python)
+1. [What is Utxo Protocol](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Co-je-to-Utxo-Protokol)
+2. [Get started with VEDriversLite](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Getting-Started-With-VEDriversLite)
+3. [Read about the architecture and transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/VE-Framework---Architecture-&-Transactions)
+4. [Create simple Blazor WASM App for browsing Blockchain Address Transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Jednoduch%C3%BD-prohl%C3%AD%C5%BEe%C4%8D-Neblio-Blockchain-adres)
+5. [Read developer guide](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Developer-guide)
+6. [Integrate SonarQube](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Integrating-SonarQube)
+7. [Publish VENFT app to IPFS](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Publishing-VENFT-APP-to-IPFS)
+8. [Call the VENFT API with Python](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Call-the-VENFT-App-Server-API-from-Python)
 
 ### Dockerizing
 
