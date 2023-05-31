@@ -8,7 +8,7 @@ Some of the articles has been written in the Czech language, so please use the t
 
 1. [What is Utxo Protocol](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Co-je-to-Utxo-Protokol)
 2. [Get started with VEDriversLite](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Getting-Started-With-VEDriversLite)
-3. [Read about the architecture and transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/VE-Framework---Architecture-&-Transactions)
+3. [Blockchain Indexer Server](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Blockchain-Indexer-Server)
 4. [Create simple Blazor WASM App for browsing Blockchain Address Transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Jednoduch%C3%BD-prohl%C3%AD%C5%BEe%C4%8D-Neblio-Blockchain-adres)
 5. [Read developer guide](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Developer-guide)
 6. [Integrate SonarQube](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Integrating-SonarQube)
