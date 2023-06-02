@@ -6,21 +6,21 @@ Some of the articles has been written in the Czech language, so please use the t
 
 ## How to get started
 
-1. [What is Utxo Protocol](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Co-je-to-Utxo-Protokol)
-2. [Get started with VEDriversLite](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Getting-Started-With-VEDriversLite)
-3. [Blockchain Indexer Server](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Blockchain-Indexer-Server)
-4. [Create simple Blazor WASM App for browsing Blockchain Address Transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Jednoduch%C3%BD-prohl%C3%AD%C5%BEe%C4%8D-Neblio-Blockchain-adres)
-5. [Read developer guide](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Developer-guide)
-6. [Integrate SonarQube](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Integrating-SonarQube)
-7. [Publish VENFT app to IPFS](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Publishing-VENFT-APP-to-IPFS)
-8. [Call the VENFT API with Python](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Call-the-VENFT-App-Server-API-from-Python)
+1. [What is Utxo Blockchain Protocol](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Co-je-to-Utxo-Protokol)
+2. [What is NTP1 Protocol and how it is assembled in blockchain transaction](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Co-je-to-NTP1-Protokol)
+3. [Get started with VEDriversLite](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Getting-Started-With-VEDriversLite)
+4. [Blockchain Indexer Server](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Blockchain-Indexer-Server)
+5. [Create simple Blazor WASM App for browsing Blockchain Address Transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Jednoduch%C3%BD-prohl%C3%AD%C5%BEe%C4%8D-Neblio-Blockchain-adres)
+6. [Read developer guide](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Developer-guide)
 
-### Dockerizing
+### Deployment
 
 1. [Dockerize VENFT server](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Dockerizing-VENFT-APP-Server)
 2. [Dockerize Neblio blockchain](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Dockerizing-Nebliod)
 3. [Dockerize IPFS](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Dockerizing-IPFS)
 4. [Use docker-compose to run and connect VENFT server, Neblio and IPFS](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Docker-Compose-VENFTAPP-Server,-Nebliod,-IPFS-Node)
+5. [Integrate SonarQube](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Integrating-SonarQube)
+6. [Publish VENFT app to IPFS](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Publishing-VENFT-APP-to-IPFS)
 
 ### How to contribute
 
@@ -34,6 +34,7 @@ Some of the articles has been written in the Czech language, so please use the t
 
 1. [Automatic analysis of XrayImage NFTs with IBM Watson AI Assistant](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Automatick%C3%A1-anal%C3%BDza-RTG-NFT-pomoc%C3%AD-IBM-Watson-Assistant-AI)
 2. [Read about signatures and verification of messages with NBitcoin library](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Signature-and-verification-of-messages-with-NBitcoin-library)
+3. [Call the VENFT API with Python](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Call-the-VENFT-App-Server-API-from-Python)
 
 ### OpenAI
 
