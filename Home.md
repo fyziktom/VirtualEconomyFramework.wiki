@@ -8,10 +8,26 @@ Some of the articles has been written in the Czech language, so please use the t
 
 1. [What is Utxo Blockchain Protocol](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Co-je-to-Utxo-Protokol)
 2. [What is NTP1 Protocol and how it is assembled in blockchain transaction](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Co-je-to-NTP1-Protokol)
-3. [Get started with VEDriversLite](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Getting-Started-With-VEDriversLite)
-4. [Blockchain Indexer Server](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Blockchain-Indexer-Server)
-5. [Create simple Blazor WASM App for browsing Blockchain Address Transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Jednoduch%C3%BD-prohl%C3%AD%C5%BEe%C4%8D-Neblio-Blockchain-adres)
-6. [Read developer guide](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Developer-guide)
+3. [NFT as usefull way to manage data](https://github.com/fyziktom/VirtualEconomyFramework/wiki/NFT-jako-praktick%C3%BD-n%C3%A1stroj-pro-spr%C3%A1vu-dat)
+4. [Get started with VEDriversLite](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Getting-Started-With-VEDriversLite)
+5. [Blockchain Indexer Server](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Blockchain-Indexer-Server)
+6. [Create simple Blazor WASM App for browsing Blockchain Address Transactions](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Jednoduch%C3%BD-prohl%C3%AD%C5%BEe%C4%8D-Neblio-Blockchain-adres)
+7. [Read developer guide](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Developer-guide)
+
+## Demo and tutorials
+
+1. [Automatic analysis of XrayImage NFTs with IBM Watson AI Assistant](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Automatick%C3%A1-anal%C3%BDza-RTG-NFT-pomoc%C3%AD-IBM-Watson-Assistant-AI)
+2. [Read about signatures and verification of messages with NBitcoin library](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Signature-and-verification-of-messages-with-NBitcoin-library)
+3. [Call the VENFT API with Python](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Call-the-VENFT-App-Server-API-from-Python)
+
+### OpenAI
+
+1. [Basic integration of OpenAI into VENFT App](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Z%C3%A1kladn%C3%AD-integrace-AI-do-VENFT-App)
+2. [Create NFT content with OpenAI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI)
+3. [Creating a Mermaid chart from text using ChatGPT](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Vytvo%C5%99en%C3%AD-Mermaid-grafu-z-textu-pomoc%C3%AD-ChatGPT)
+4. [Blazor Server App for creating NFT using AI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Blazor-Server-App-pro-tvorbu-NFT-pomoc%C3%AD-AI)
+5. [Integration of OpenAI Whisper into VENFT](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Integrace-OpenAI-Whisper-do-VENFT)
+6. [AI Spanish Teacher with the possibility of selling NFT lessons](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---AI-U%C4%8Ditel-%C5%A0pan%C4%9Bl%C5%A1tiny-s-mo%C5%BEnost%C3%AD-prodeje-lekc%C3%AD-formou-NFT)
 
 ### Deployment
 
@@ -29,22 +45,6 @@ Some of the articles has been written in the Czech language, so please use the t
 3. [How to create branches](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Branching-Strategy)
 4. [How to create pull requests](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Guidelines---Merge--Pull-Request)
 5. [How does the code review work](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Guidelines---Code-Review)
-
-## Demo and tutorials
-
-1. [Automatic analysis of XrayImage NFTs with IBM Watson AI Assistant](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Automatick%C3%A1-anal%C3%BDza-RTG-NFT-pomoc%C3%AD-IBM-Watson-Assistant-AI)
-2. [Read about signatures and verification of messages with NBitcoin library](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Signature-and-verification-of-messages-with-NBitcoin-library)
-3. [Call the VENFT API with Python](https://github.com/fyziktom/VirtualEconomyFramework/wiki/Call-the-VENFT-App-Server-API-from-Python)
-
-### OpenAI
-
-1. [Basic integration of OpenAI into VENFT App](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Z%C3%A1kladn%C3%AD-integrace-AI-do-VENFT-App)
-2. [Create NFT content with OpenAI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Tvorba-obsahu-NFT-pomoc%C3%AD-OpenAI)
-3. [Creating a Mermaid chart from text using ChatGPT](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Vytvo%C5%99en%C3%AD-Mermaid-grafu-z-textu-pomoc%C3%AD-ChatGPT)
-4. [Blazor Server App for creating NFT using AI](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Blazor-Server-App-pro-tvorbu-NFT-pomoc%C3%AD-AI)
-5. [Integration of OpenAI Whisper into VENFT](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---Integrace-OpenAI-Whisper-do-VENFT)
-6. [AI Spanish Teacher with the possibility of selling NFT lessons](https://github.com/fyziktom/VirtualEconomyFramework/wiki/AI---AI-U%C4%8Ditel-%C5%A0pan%C4%9Bl%C5%A1tiny-s-mo%C5%BEnost%C3%AD-prodeje-lekc%C3%AD-formou-NFT)
-
 
 ### EntitiesBlocks
 
