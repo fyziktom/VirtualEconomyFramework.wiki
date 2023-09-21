@@ -53,3 +53,4 @@ Some of the articles has been written in the Czech language, so please use the t
 3. [Block generation using the PV plant simulator](https://github.com/fyziktom/VirtualEconomyFramework/wiki/EntitiesBlocks---Generov%C3%A1n%C3%AD-blok%C5%AF-pomoc%C3%AD-simul%C3%A1toru-fotovoltaick%C3%A9-elektr%C3%A1rny)
 4. [Equipment simulators](https://github.com/fyziktom/VirtualEconomyFramework/wiki/EntitiesBlocks---Simul%C3%A1tory-za%C5%99%C3%ADzen%C3%AD)
 5. [Energy model of a small hotel](https://github.com/fyziktom/VirtualEconomyFramework/wiki/EntitiesBlocks---Energetick%C3%BD-model-mal%C3%A9ho-hotelu)
+6. [Energy model of a small flat](https://github.com/fyziktom/VirtualEconomyFramework/wiki/EntitiesBlocks-%E2%80%90-Energetick%C3%BD-Model-Bytu-s-Vyu%C5%BEit%C3%ADm-Sol%C3%A1rn%C3%AD-Elektr%C3%A1rny)
